@@ -1,0 +1,63 @@
+% Данный файл распространяется под лицензией CC BY 4.0. Текст лицензии размещён на https://creativecommons.org/licenses/by/4.0/
+% (c) Кафедра системного программирования, 2026
+
+% Компилировать XeTeX
+
+\documentclass[a4paper]{article}
+
+\usepackage[a4paper, top=8mm, bottom=8mm, left=8mm, right=8mm]{geometry}
+
+\usepackage{polyglossia}
+\setdefaultlanguage[babelshorthands=true]{russian}
+\setotherlanguage{english}
+
+\usepackage{fontspec}
+\setmainfont{FreeSerif}
+\newfontfamily{\russianfonttt}[Scale=0.7]{DejaVuSansMono}
+
+\usepackage[tiny, compact]{titlesec}
+
+\usepackage{titling}
+\setlength{\droptitle}{-1cm}
+\pretitle{\begin{center}\begin{bfseries}\Large}
+\posttitle{\par\end{bfseries}\end{center}}
+\preauthor{\begin{center}\normalsize}
+\postauthor{\par\end{center}\vspace{-1.8cm}}
+
+\usepackage{hyperref}
+\usepackage{bookmark}
+\usepackage{csquotes}
+
+\title{Сравнение и анализ оптимизаций компилятора Kotlin 2.x на уровне IR-lowering и их взаимодействия с JIT-компиляторами JVM}
+
+\author{Ипатов Максим Денисович}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{flushright}
+    Группа: \emph{25.Б43ьь}
+
+    Кафедра: \emph{кафедра системного программирования}
+
+    Научный руководитель: \emph{Гориховский Вячеслав Игоревич}
+
+    Номер семестра практики: \emph{2}
+\end{flushright}
+
+\section{Введение}
+
+Настоящая работа~--- учебная программно-инженерная практика, посвящённая сравнению оптимизаций компилятора Kotlin 2.x и JIT-компиляторов JVM. Цель~--- выявить, какая часть итоговой производительности Kotlin-программы определяется IR-lowering проходами компилятора, а какая~--- работой JIT, и где их вклад расходится. Артефакт работы~--- воспроизводимая методика и набор бенчмарков.
+
+Методика применяется к типовым идиоматическим конструкциям Kotlin (\texttt{data class}, \texttt{value class}, \texttt{sealed class}, \texttt{suspend fun}), каждая из которых затрагивает характерную группу IR-проходов. Исследуются два слоя: статический~--- IR- и байткод-дампы, и динамический~--- JMH-замеры на OpenJDK 21 и GraalVM CE 21.
+
+Результаты могут применяться при оценке cost/benefit новых IR-lowering проходов в JetBrains/kotlin, а также при профилировании Kotlin-приложений под разные JVM. Полученные навыки (работа с IR, data-flow анализ, профилирование JVM) применимы в инженерии компиляторов и runtime-систем.
+
+\begin{thebibliography}{99}
+\bibitem{KotlinSource2026} JetBrains/kotlin (GitHub)~--- исходный код компилятора Kotlin. URL: \url{https://github.com/JetBrains/kotlin} (дата обращения: 14.06.2026).
+\end{thebibliography}
+
+\end{document}
