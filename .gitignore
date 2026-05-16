@@ -1,0 +1,39 @@
+build/
+.gradle/
+*.class
+*.jar
+out/
+bin/
+.idea/
+*.iml
+.vscode/
+.kotlin/
+.kotlin_build/
+
+# Результаты сборки
+jvm/build/
+jvm/target/
+native/build/
+native/target/
+
+# JMH
+jmh-build/
+
+# Локальные результаты (если не хочется коммитить)
+results/raw/
+results/*.png
+
+# Рабочие файлы
+# Только README.md (и похожие публичные) должны быть в репо
+*.md
+!README.md
+!BENCHMARK_ENV.md
+!LICENSE
+_*.md
+_*.txt
+notes/
+internal/
+
+# OS
+.DS_Store
+Thumbs.db
