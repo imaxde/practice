@@ -29,6 +29,9 @@ results/*.png
 !README.md
 !BENCHMARK_ENV.md
 !LICENSE
+/AGENTS.md
+/MEMORY.md
+/DRAFT.md
 _*.md
 _*.txt
 notes/
