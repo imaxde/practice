@@ -1,0 +1,17 @@
+// --- IR for <main> before ConstEvaluationLowering
+MODULE_FRAGMENT name:<main>
+  FILE fqName:suspend_fun fileName:/home/crbsnana/Документы/notes/practice/src/main/kotlin/suspend_fun/Fetch.kt
+    FUN name:fetch visibility:public modality:FINAL returnType:kotlin.Int [suspend]
+      VALUE_PARAMETER kind:Regular name:id index:0 type:kotlin.Int
+      BLOCK_BODY
+        RETURN type=kotlin.Nothing from='public final fun fetch (id: kotlin.Int): kotlin.Int [suspend] declared in suspend_fun'
+          CALL 'public final fun times (other: kotlin.Int): kotlin.Int [operator] declared in kotlin.Int' type=kotlin.Int origin=MUL
+            ARG <this>: GET_VAR 'id: kotlin.Int declared in suspend_fun.fetch' type=kotlin.Int origin=null
+            ARG other: CONST Int type=kotlin.Int value=2
+    FUN name:fetchBlocking visibility:public modality:FINAL returnType:kotlin.Int
+      VALUE_PARAMETER kind:Regular name:id index:0 type:kotlin.Int
+      BLOCK_BODY
+        RETURN type=kotlin.Nothing from='public final fun fetchBlocking (id: kotlin.Int): kotlin.Int declared in suspend_fun'
+          CALL 'public final fun times (other: kotlin.Int): kotlin.Int [operator] declared in kotlin.Int' type=kotlin.Int origin=MUL
+            ARG <this>: GET_VAR 'id: kotlin.Int declared in suspend_fun.fetchBlocking' type=kotlin.Int origin=null
+            ARG other: CONST Int type=kotlin.Int value=2

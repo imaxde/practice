@@ -1,0 +1,100 @@
+Classfile /home/crbsnana/Документы/notes/practice/build/classes/kotlin/main/suspend_fun/MainKt.class
+  Last modified 15 июн. 2026 г.; size 853 bytes
+  SHA-256 checksum 90d4583db8911a03549dfe37bda8a95d7f37fc4146b92f4efc205c9277eba37d
+  Compiled from "Main.kt"
+public final class suspend_fun.MainKt
+  minor version: 0
+  major version: 65
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #2                          // suspend_fun/MainKt
+  super_class: #4                         // java/lang/Object
+  interfaces: 0, fields: 0, methods: 2, attributes: 3
+Constant pool:
+   #1 = Utf8               suspend_fun/MainKt
+   #2 = Class              #1             // suspend_fun/MainKt
+   #3 = Utf8               java/lang/Object
+   #4 = Class              #3             // java/lang/Object
+   #5 = Utf8               main
+   #6 = Utf8               ()V
+   #7 = Utf8               suspend_fun/MainKt$main$1
+   #8 = Class              #7             // suspend_fun/MainKt$main$1
+   #9 = Utf8               <init>
+  #10 = Utf8               (Lkotlin/coroutines/Continuation;)V
+  #11 = NameAndType        #9:#10         // "<init>":(Lkotlin/coroutines/Continuation;)V
+  #12 = Methodref          #8.#11         // suspend_fun/MainKt$main$1."<init>":(Lkotlin/coroutines/Continuation;)V
+  #13 = Utf8               kotlin/jvm/functions/Function2
+  #14 = Class              #13            // kotlin/jvm/functions/Function2
+  #15 = Utf8               kotlinx/coroutines/BuildersKt
+  #16 = Class              #15            // kotlinx/coroutines/BuildersKt
+  #17 = Utf8               runBlocking$default
+  #18 = Utf8               (Lkotlin/coroutines/CoroutineContext;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Ljava/lang/Object;
+  #19 = NameAndType        #17:#18        // runBlocking$default:(Lkotlin/coroutines/CoroutineContext;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Ljava/lang/Object;
+  #20 = Methodref          #16.#19        // kotlinx/coroutines/BuildersKt.runBlocking$default:(Lkotlin/coroutines/CoroutineContext;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Ljava/lang/Object;
+  #21 = Utf8               ([Ljava/lang/String;)V
+  #22 = NameAndType        #5:#6          // main:()V
+  #23 = Methodref          #2.#22         // suspend_fun/MainKt.main:()V
+  #24 = Utf8               args
+  #25 = Utf8               [Ljava/lang/String;
+  #26 = Utf8               Lkotlin/Metadata;
+  #27 = Utf8               mv
+  #28 = Integer            2
+  #29 = Integer            0
+  #30 = Utf8               k
+  #31 = Utf8               xi
+  #32 = Integer            48
+  #33 = Utf8               d1
+  #34 = Utf8               \u0000\b\n\u0000\n\u0002\u0010\u0002\n\u0000\u001a\u0006\u0010\u0000\u001a\u00020\u0001¨\u0006\u0002
+  #35 = Utf8               d2
+  #36 = Utf8
+  #37 = Utf8               practice
+  #38 = Utf8               Main.kt
+  #39 = Utf8               Code
+  #40 = Utf8               LineNumberTable
+  #41 = Utf8               LocalVariableTable
+  #42 = Utf8               InnerClasses
+  #43 = Utf8               SourceFile
+  #44 = Utf8               RuntimeVisibleAnnotations
+{
+  public static final void main();
+    descriptor: ()V
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    Code:
+      stack=4, locals=0, args_size=0
+         0: aconst_null
+         1: new           #8                  // class suspend_fun/MainKt$main$1
+         4: dup
+         5: aconst_null
+         6: invokespecial #12                 // Method suspend_fun/MainKt$main$1."<init>":(Lkotlin/coroutines/Continuation;)V
+         9: checkcast     #14                 // class kotlin/jvm/functions/Function2
+        12: iconst_1
+        13: aconst_null
+        14: invokestatic  #20                 // Method kotlinx/coroutines/BuildersKt.runBlocking$default:(Lkotlin/coroutines/CoroutineContext;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Ljava/lang/Object;
+        17: pop
+        18: return
+      LineNumberTable:
+        line 6: 0
+        line 10: 18
+
+  public static void main(java.lang.String[]);
+    descriptor: ([Ljava/lang/String;)V
+    flags: (0x1009) ACC_PUBLIC, ACC_STATIC, ACC_SYNTHETIC
+    Code:
+      stack=0, locals=1, args_size=1
+         0: invokestatic  #23                 // Method main:()V
+         3: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       4     0  args   [Ljava/lang/String;
+}
+InnerClasses:
+  static final #8;                        // class suspend_fun/MainKt$main$1
+SourceFile: "Main.kt"
+RuntimeVisibleAnnotations:
+  0: #26(#27=[I#28,I#29,I#29],#30=I#28,#31=I#32,#33=[s#34],#35=[s#5,s#36,s#37])
+    kotlin.Metadata(
+      mv=[2,0,0]
+      k=2
+      xi=48
+      d1=["\u0000\b\n\u0000\n\u0002\u0010\u0002\n\u0000\u001a\u0006\u0010\u0000\u001a\u00020\u0001¨\u0006\u0002"]
+      d2=["main","","practice"]
+    )

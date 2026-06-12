@@ -1,0 +1,80 @@
+// --- IR for <main> before ConstEvaluationLowering
+MODULE_FRAGMENT name:<main>
+  FILE fqName:value_class fileName:/home/crbsnana/Документы/notes/practice/src/main/kotlin/value_class/Meters.kt
+    CLASS CLASS name:Meters modality:FINAL visibility:public [value] superTypes:[kotlin.Any]
+      annotations:
+        JvmInline
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:value_class.Meters
+      CONSTRUCTOR visibility:public returnType:value_class.Meters [primary]
+        VALUE_PARAMETER kind:Regular name:value index:0 type:kotlin.Double
+        BLOCK_BODY
+          DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () [primary] declared in kotlin.Any'
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS CLASS name:Meters modality:FINAL visibility:public [value] superTypes:[kotlin.Any]' type=kotlin.Unit
+      PROPERTY name:value visibility:public modality:FINAL [val]
+        FIELD PROPERTY_BACKING_FIELD name:value type:kotlin.Double visibility:private [final]
+          EXPRESSION_BODY
+            GET_VAR 'value: kotlin.Double declared in value_class.Meters.<init>' type=kotlin.Double origin=INITIALIZE_PROPERTY_FROM_PARAMETER
+        FUN DEFAULT_PROPERTY_ACCESSOR name:<get-value> visibility:public modality:FINAL returnType:kotlin.Double
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:value_class.Meters
+          correspondingProperty: PROPERTY name:value visibility:public modality:FINAL [val]
+          BLOCK_BODY
+            RETURN type=kotlin.Nothing from='public final fun <get-value> (): kotlin.Double declared in value_class.Meters'
+              GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:value type:kotlin.Double visibility:private [final]' type=kotlin.Double origin=null
+                receiver: GET_VAR '<this>: value_class.Meters declared in value_class.Meters.<get-value>' type=value_class.Meters origin=null
+      FUN name:squared visibility:public modality:FINAL returnType:kotlin.Double
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:value_class.Meters
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun squared (): kotlin.Double declared in value_class.Meters'
+            CALL 'public final fun times (other: kotlin.Double): kotlin.Double [operator] declared in kotlin.Double' type=kotlin.Double origin=MUL
+              ARG <this>: CALL 'public final fun <get-value> (): kotlin.Double declared in value_class.Meters' type=kotlin.Double origin=GET_PROPERTY
+                ARG <this>: GET_VAR '<this>: value_class.Meters declared in value_class.Meters.squared' type=value_class.Meters origin=IMPLICIT_ARGUMENT
+              ARG other: CALL 'public final fun <get-value> (): kotlin.Double declared in value_class.Meters' type=kotlin.Double origin=GET_PROPERTY
+                ARG <this>: GET_VAR '<this>: value_class.Meters declared in value_class.Meters.squared' type=value_class.Meters origin=IMPLICIT_ARGUMENT
+      FUN GENERATED_SINGLE_FIELD_VALUE_CLASS_MEMBER name:toString visibility:public modality:OPEN returnType:kotlin.String
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:value_class.Meters
+        overridden:
+          public open fun toString (): kotlin.String declared in kotlin.Any
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun toString (): kotlin.String declared in value_class.Meters'
+            STRING_CONCATENATION type=kotlin.String
+              CONST String type=kotlin.String value="Meters("
+              CONST String type=kotlin.String value="value="
+              GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:value type:kotlin.Double visibility:private [final]' type=kotlin.Double origin=null
+                receiver: GET_VAR '<this>: value_class.Meters declared in value_class.Meters.toString' type=value_class.Meters origin=null
+              CONST String type=kotlin.String value=")"
+      FUN GENERATED_SINGLE_FIELD_VALUE_CLASS_MEMBER name:hashCode visibility:public modality:OPEN returnType:kotlin.Int
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:value_class.Meters
+        overridden:
+          public open fun hashCode (): kotlin.Int declared in kotlin.Any
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun hashCode (): kotlin.Int declared in value_class.Meters'
+            CALL 'public open fun hashCode (): kotlin.Int [fake_override] declared in kotlin.Double' type=kotlin.Int origin=null
+              ARG <this>: GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:value type:kotlin.Double visibility:private [final]' type=kotlin.Double origin=null
+                receiver: GET_VAR '<this>: value_class.Meters declared in value_class.Meters.hashCode' type=value_class.Meters origin=null
+      FUN GENERATED_SINGLE_FIELD_VALUE_CLASS_MEMBER name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:value_class.Meters
+        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+        overridden:
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean [operator] declared in kotlin.Any
+        BLOCK_BODY
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: TYPE_OP type=kotlin.Boolean origin=NOT_INSTANCEOF typeOperand=value_class.Meters
+                GET_VAR 'other: kotlin.Any? declared in value_class.Meters.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean [operator] declared in value_class.Meters'
+                CONST Boolean type=kotlin.Boolean value=false
+          VAR IR_TEMPORARY_VARIABLE name:tmp0_other_with_cast type:value_class.Meters [val]
+            TYPE_OP type=value_class.Meters origin=IMPLICIT_CAST typeOperand=value_class.Meters
+              GET_VAR 'other: kotlin.Any? declared in value_class.Meters.equals' type=kotlin.Any? origin=null
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: CALL 'public final fun not (): kotlin.Boolean [operator] declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+                ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+                  ARG arg0: GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:value type:kotlin.Double visibility:private [final]' type=kotlin.Double origin=null
+                    receiver: GET_VAR '<this>: value_class.Meters declared in value_class.Meters.equals' type=value_class.Meters origin=null
+                  ARG arg1: GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:value type:kotlin.Double visibility:private [final]' type=kotlin.Double origin=null
+                    receiver: GET_VAR 'val tmp0_other_with_cast: value_class.Meters [val] declared in value_class.Meters.equals' type=value_class.Meters origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean [operator] declared in value_class.Meters'
+                CONST Boolean type=kotlin.Boolean value=false
+          RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean [operator] declared in value_class.Meters'
+            CONST Boolean type=kotlin.Boolean value=true

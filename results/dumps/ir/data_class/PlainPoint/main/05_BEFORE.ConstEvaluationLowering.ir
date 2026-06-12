@@ -1,0 +1,112 @@
+// --- IR for <main> before ConstEvaluationLowering
+MODULE_FRAGMENT name:<main>
+  FILE fqName:data_class fileName:/home/crbsnana/Документы/notes/practice/src/main/kotlin/data_class/PlainPoint.kt
+    CLASS CLASS name:PlainPoint modality:FINAL visibility:public superTypes:[kotlin.Any]
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:data_class.PlainPoint
+      CONSTRUCTOR visibility:public returnType:data_class.PlainPoint [primary]
+        VALUE_PARAMETER kind:Regular name:x index:0 type:kotlin.Int
+        VALUE_PARAMETER kind:Regular name:y index:1 type:kotlin.Int
+        BLOCK_BODY
+          DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () [primary] declared in kotlin.Any'
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS CLASS name:PlainPoint modality:FINAL visibility:public superTypes:[kotlin.Any]' type=kotlin.Unit
+      PROPERTY name:x visibility:public modality:FINAL [val]
+        FIELD PROPERTY_BACKING_FIELD name:x type:kotlin.Int visibility:private [final]
+          EXPRESSION_BODY
+            GET_VAR 'x: kotlin.Int declared in data_class.PlainPoint.<init>' type=kotlin.Int origin=INITIALIZE_PROPERTY_FROM_PARAMETER
+        FUN DEFAULT_PROPERTY_ACCESSOR name:<get-x> visibility:public modality:FINAL returnType:kotlin.Int
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:data_class.PlainPoint
+          correspondingProperty: PROPERTY name:x visibility:public modality:FINAL [val]
+          BLOCK_BODY
+            RETURN type=kotlin.Nothing from='public final fun <get-x> (): kotlin.Int declared in data_class.PlainPoint'
+              GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:x type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+                receiver: GET_VAR '<this>: data_class.PlainPoint declared in data_class.PlainPoint.<get-x>' type=data_class.PlainPoint origin=null
+      PROPERTY name:y visibility:public modality:FINAL [val]
+        FIELD PROPERTY_BACKING_FIELD name:y type:kotlin.Int visibility:private [final]
+          EXPRESSION_BODY
+            GET_VAR 'y: kotlin.Int declared in data_class.PlainPoint.<init>' type=kotlin.Int origin=INITIALIZE_PROPERTY_FROM_PARAMETER
+        FUN DEFAULT_PROPERTY_ACCESSOR name:<get-y> visibility:public modality:FINAL returnType:kotlin.Int
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:data_class.PlainPoint
+          correspondingProperty: PROPERTY name:y visibility:public modality:FINAL [val]
+          BLOCK_BODY
+            RETURN type=kotlin.Nothing from='public final fun <get-y> (): kotlin.Int declared in data_class.PlainPoint'
+              GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:y type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+                receiver: GET_VAR '<this>: data_class.PlainPoint declared in data_class.PlainPoint.<get-y>' type=data_class.PlainPoint origin=null
+      FUN name:distanceSquared visibility:public modality:FINAL returnType:kotlin.Int
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:data_class.PlainPoint
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun distanceSquared (): kotlin.Int declared in data_class.PlainPoint'
+            CALL 'public final fun plus (other: kotlin.Int): kotlin.Int [operator] declared in kotlin.Int' type=kotlin.Int origin=PLUS
+              ARG <this>: CALL 'public final fun times (other: kotlin.Int): kotlin.Int [operator] declared in kotlin.Int' type=kotlin.Int origin=MUL
+                ARG <this>: CALL 'public final fun <get-x> (): kotlin.Int declared in data_class.PlainPoint' type=kotlin.Int origin=GET_PROPERTY
+                  ARG <this>: GET_VAR '<this>: data_class.PlainPoint declared in data_class.PlainPoint.distanceSquared' type=data_class.PlainPoint origin=IMPLICIT_ARGUMENT
+                ARG other: CALL 'public final fun <get-x> (): kotlin.Int declared in data_class.PlainPoint' type=kotlin.Int origin=GET_PROPERTY
+                  ARG <this>: GET_VAR '<this>: data_class.PlainPoint declared in data_class.PlainPoint.distanceSquared' type=data_class.PlainPoint origin=IMPLICIT_ARGUMENT
+              ARG other: CALL 'public final fun times (other: kotlin.Int): kotlin.Int [operator] declared in kotlin.Int' type=kotlin.Int origin=MUL
+                ARG <this>: CALL 'public final fun <get-y> (): kotlin.Int declared in data_class.PlainPoint' type=kotlin.Int origin=GET_PROPERTY
+                  ARG <this>: GET_VAR '<this>: data_class.PlainPoint declared in data_class.PlainPoint.distanceSquared' type=data_class.PlainPoint origin=IMPLICIT_ARGUMENT
+                ARG other: CALL 'public final fun <get-y> (): kotlin.Int declared in data_class.PlainPoint' type=kotlin.Int origin=GET_PROPERTY
+                  ARG <this>: GET_VAR '<this>: data_class.PlainPoint declared in data_class.PlainPoint.distanceSquared' type=data_class.PlainPoint origin=IMPLICIT_ARGUMENT
+      FUN name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:data_class.PlainPoint
+        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+        overridden:
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean [operator] declared in kotlin.Any
+        BLOCK_BODY
+          WHEN type=kotlin.Unit origin=IF
+            BRANCH
+              if: CALL 'public final fun EQEQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQEQ
+                ARG arg0: GET_VAR '<this>: data_class.PlainPoint declared in data_class.PlainPoint.equals' type=data_class.PlainPoint origin=null
+                ARG arg1: GET_VAR 'other: kotlin.Any? declared in data_class.PlainPoint.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean [operator] declared in data_class.PlainPoint'
+                CONST Boolean type=kotlin.Boolean value=true
+          WHEN type=kotlin.Unit origin=IF
+            BRANCH
+              if: TYPE_OP type=kotlin.Boolean origin=NOT_INSTANCEOF typeOperand=data_class.PlainPoint
+                GET_VAR 'other: kotlin.Any? declared in data_class.PlainPoint.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean [operator] declared in data_class.PlainPoint'
+                CONST Boolean type=kotlin.Boolean value=false
+          RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean [operator] declared in data_class.PlainPoint'
+            WHEN type=kotlin.Boolean origin=ANDAND
+              BRANCH
+                if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
+                  ARG arg0: CALL 'public final fun <get-x> (): kotlin.Int declared in data_class.PlainPoint' type=kotlin.Int origin=GET_PROPERTY
+                    ARG <this>: GET_VAR '<this>: data_class.PlainPoint declared in data_class.PlainPoint.equals' type=data_class.PlainPoint origin=IMPLICIT_ARGUMENT
+                  ARG arg1: CALL 'public final fun <get-x> (): kotlin.Int declared in data_class.PlainPoint' type=kotlin.Int origin=GET_PROPERTY
+                    ARG <this>: TYPE_OP type=data_class.PlainPoint origin=IMPLICIT_CAST typeOperand=data_class.PlainPoint
+                      GET_VAR 'other: kotlin.Any? declared in data_class.PlainPoint.equals' type=kotlin.Any? origin=null
+                then: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
+                  ARG arg0: CALL 'public final fun <get-y> (): kotlin.Int declared in data_class.PlainPoint' type=kotlin.Int origin=GET_PROPERTY
+                    ARG <this>: GET_VAR '<this>: data_class.PlainPoint declared in data_class.PlainPoint.equals' type=data_class.PlainPoint origin=IMPLICIT_ARGUMENT
+                  ARG arg1: CALL 'public final fun <get-y> (): kotlin.Int declared in data_class.PlainPoint' type=kotlin.Int origin=GET_PROPERTY
+                    ARG <this>: TYPE_OP type=data_class.PlainPoint origin=IMPLICIT_CAST typeOperand=data_class.PlainPoint
+                      GET_VAR 'other: kotlin.Any? declared in data_class.PlainPoint.equals' type=kotlin.Any? origin=null
+              BRANCH
+                if: CONST Boolean type=kotlin.Boolean value=true
+                then: CONST Boolean type=kotlin.Boolean value=false
+      FUN name:hashCode visibility:public modality:OPEN returnType:kotlin.Int
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:data_class.PlainPoint
+        overridden:
+          public open fun hashCode (): kotlin.Int declared in kotlin.Any
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun hashCode (): kotlin.Int declared in data_class.PlainPoint'
+            CALL 'public final fun plus (other: kotlin.Int): kotlin.Int [operator] declared in kotlin.Int' type=kotlin.Int origin=PLUS
+              ARG <this>: CALL 'public final fun times (other: kotlin.Int): kotlin.Int [operator] declared in kotlin.Int' type=kotlin.Int origin=MUL
+                ARG <this>: CONST Int type=kotlin.Int value=31
+                ARG other: CALL 'public final fun <get-x> (): kotlin.Int declared in data_class.PlainPoint' type=kotlin.Int origin=GET_PROPERTY
+                  ARG <this>: GET_VAR '<this>: data_class.PlainPoint declared in data_class.PlainPoint.hashCode' type=data_class.PlainPoint origin=IMPLICIT_ARGUMENT
+              ARG other: CALL 'public final fun <get-y> (): kotlin.Int declared in data_class.PlainPoint' type=kotlin.Int origin=GET_PROPERTY
+                ARG <this>: GET_VAR '<this>: data_class.PlainPoint declared in data_class.PlainPoint.hashCode' type=data_class.PlainPoint origin=IMPLICIT_ARGUMENT
+      FUN name:toString visibility:public modality:OPEN returnType:kotlin.String
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:data_class.PlainPoint
+        overridden:
+          public open fun toString (): kotlin.String declared in kotlin.Any
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun toString (): kotlin.String declared in data_class.PlainPoint'
+            STRING_CONCATENATION type=kotlin.String
+              CONST String type=kotlin.String value="PlainPoint(x="
+              CALL 'public final fun <get-x> (): kotlin.Int declared in data_class.PlainPoint' type=kotlin.Int origin=GET_PROPERTY
+                ARG <this>: GET_VAR '<this>: data_class.PlainPoint declared in data_class.PlainPoint.toString' type=data_class.PlainPoint origin=IMPLICIT_ARGUMENT
+              CONST String type=kotlin.String value=", y="
+              CALL 'public final fun <get-y> (): kotlin.Int declared in data_class.PlainPoint' type=kotlin.Int origin=GET_PROPERTY
+                ARG <this>: GET_VAR '<this>: data_class.PlainPoint declared in data_class.PlainPoint.toString' type=data_class.PlainPoint origin=IMPLICIT_ARGUMENT
+              CONST String type=kotlin.String value=")"

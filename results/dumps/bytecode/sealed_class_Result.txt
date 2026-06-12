@@ -1,0 +1,130 @@
+Classfile /home/crbsnana/Документы/notes/practice/build/classes/kotlin/main/sealed_class/Result.class
+  Last modified 15 июн. 2026 г.; size 1149 bytes
+  SHA-256 checksum bb04d57803dd7daadd1a62de781f39b6ab40c0ee7025dd9bef1e1d6a9d21992b
+  Compiled from "Result.kt"
+public abstract class sealed_class.Result
+  minor version: 0
+  major version: 65
+  flags: (0x0421) ACC_PUBLIC, ACC_SUPER, ACC_ABSTRACT
+  this_class: #2                          // sealed_class/Result
+  super_class: #4                         // java/lang/Object
+  interfaces: 0, fields: 1, methods: 3, attributes: 4
+Constant pool:
+   #1 = Utf8               sealed_class/Result
+   #2 = Class              #1             // sealed_class/Result
+   #3 = Utf8               java/lang/Object
+   #4 = Class              #3             // java/lang/Object
+   #5 = Utf8               sealed_class/Result$Err
+   #6 = Class              #5             // sealed_class/Result$Err
+   #7 = Utf8               sealed_class/Result$Ok
+   #8 = Class              #7             // sealed_class/Result$Ok
+   #9 = Utf8               <init>
+  #10 = Utf8               ()V
+  #11 = NameAndType        #9:#10         // "<init>":()V
+  #12 = Methodref          #4.#11         // java/lang/Object."<init>":()V
+  #13 = Utf8               this
+  #14 = Utf8               Lsealed_class/Result;
+  #15 = Utf8               (Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+  #16 = Methodref          #2.#11         // sealed_class/Result."<init>":()V
+  #17 = Utf8               $constructor_marker
+  #18 = Utf8               Lkotlin/jvm/internal/DefaultConstructorMarker;
+  #19 = Utf8               <clinit>
+  #20 = Utf8               sealed_class/Result$Companion
+  #21 = Class              #20            // sealed_class/Result$Companion
+  #22 = NameAndType        #9:#15         // "<init>":(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+  #23 = Methodref          #21.#22        // sealed_class/Result$Companion."<init>":(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+  #24 = Utf8               Companion
+  #25 = Utf8               Lsealed_class/Result$Companion;
+  #26 = NameAndType        #24:#25        // Companion:Lsealed_class/Result$Companion;
+  #27 = Fieldref           #2.#26         // sealed_class/Result.Companion:Lsealed_class/Result$Companion;
+  #28 = Utf8               Lorg/jetbrains/annotations/NotNull;
+  #29 = Utf8               Lkotlin/Metadata;
+  #30 = Utf8               mv
+  #31 = Integer            2
+  #32 = Integer            0
+  #33 = Utf8               k
+  #34 = Integer            1
+  #35 = Utf8               xi
+  #36 = Integer            48
+  #37 = Utf8               d1
+  #38 = Utf8               \u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000 \u00062\u00020\u0001:\u0003\u0004\u0005\u0006B\t\b\u0004¢\u0006\u0004\b\u0002\u0010\u0003\u0082\u0001\u0002\u0007\b¨\u0006\t
+  #39 = Utf8               d2
+  #40 = Utf8
+  #41 = Utf8               Ok
+  #42 = Utf8               Err
+  #43 = Utf8               Lsealed_class/Result$Err;
+  #44 = Utf8               Lsealed_class/Result$Ok;
+  #45 = Utf8               practice
+  #46 = Utf8               Result.kt
+  #47 = Utf8               RuntimeInvisibleAnnotations
+  #48 = Utf8               Code
+  #49 = Utf8               LineNumberTable
+  #50 = Utf8               LocalVariableTable
+  #51 = Utf8               InnerClasses
+  #52 = Utf8               SourceFile
+  #53 = Utf8               RuntimeVisibleAnnotations
+  #54 = Utf8               PermittedSubclasses
+{
+  public static final sealed_class.Result$Companion Companion;
+    descriptor: Lsealed_class/Result$Companion;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    RuntimeInvisibleAnnotations:
+      0: #28()
+        org.jetbrains.annotations.NotNull
+
+  private sealed_class.Result();
+    descriptor: ()V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #12                 // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 3: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lsealed_class/Result;
+
+  public sealed_class.Result(kotlin.jvm.internal.DefaultConstructorMarker);
+    descriptor: (Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+    flags: (0x1001) ACC_PUBLIC, ACC_SYNTHETIC
+    Code:
+      stack=1, locals=2, args_size=2
+         0: aload_0
+         1: invokespecial #16                 // Method "<init>":()V
+         4: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lsealed_class/Result;
+            0       5     1 $constructor_marker   Lkotlin/jvm/internal/DefaultConstructorMarker;
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=3, locals=0, args_size=0
+         0: new           #21                 // class sealed_class/Result$Companion
+         3: dup
+         4: aconst_null
+         5: invokespecial #23                 // Method sealed_class/Result$Companion."<init>":(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+         8: putstatic     #27                 // Field Companion:Lsealed_class/Result$Companion;
+        11: return
+}
+InnerClasses:
+  public static final #24= #21 of #2;     // Companion=class sealed_class/Result$Companion of class sealed_class/Result
+  public static final #42= #6 of #2;      // Err=class sealed_class/Result$Err of class sealed_class/Result
+  public static final #41= #8 of #2;      // Ok=class sealed_class/Result$Ok of class sealed_class/Result
+SourceFile: "Result.kt"
+RuntimeVisibleAnnotations:
+  0: #29(#30=[I#31,I#32,I#32],#33=I#34,#35=I#36,#37=[s#38],#39=[s#14,s#40,s#9,s#10,s#41,s#42,s#24,s#43,s#44,s#45])
+    kotlin.Metadata(
+      mv=[2,0,0]
+      k=1
+      xi=48
+      d1=["\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000 \u00062\u00020\u0001:\u0003\u0004\u0005\u0006B\t\b\u0004¢\u0006\u0004\b\u0002\u0010\u0003\u0082\u0001\u0002\u0007\b¨\u0006\t"]
+      d2=["Lsealed_class/Result;","","<init>","()V","Ok","Err","Companion","Lsealed_class/Result$Err;","Lsealed_class/Result$Ok;","practice"]
+    )
+PermittedSubclasses:
+  sealed_class/Result$Err
+  sealed_class/Result$Ok

@@ -1,0 +1,676 @@
+[
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "data_class.DataClassBenchmark.dataClassEquals",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/crbsnana/.jdks/jdk-21.0.6+7/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Djava.io.tmpdir=/home/crbsnana/Документы/notes/practice/build/tmp/jmh",
+            "-Duser.country=RU",
+            "-Duser.language=ru",
+            "-Duser.variant"
+        ],
+        "jdkVersion" : "21.0.6",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.6+7-LTS",
+        "warmupIterations" : 2,
+        "warmupTime" : "500 ms",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "500 ms",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "n" : "1000"
+        },
+        "primaryMetric" : {
+            "score" : 0.7281525949228745,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.7216263506523675,
+                "50.0" : 0.7281525949228745,
+                "90.0" : 0.7346788391933816,
+                "95.0" : 0.7346788391933816,
+                "99.0" : 0.7346788391933816,
+                "99.9" : 0.7346788391933816,
+                "99.99" : 0.7346788391933816,
+                "99.999" : 0.7346788391933816,
+                "99.9999" : 0.7346788391933816,
+                "100.0" : 0.7346788391933816
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    0.7346788391933816,
+                    0.7216263506523675
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "data_class.DataClassBenchmark.dataClassHashCode",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/crbsnana/.jdks/jdk-21.0.6+7/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Djava.io.tmpdir=/home/crbsnana/Документы/notes/practice/build/tmp/jmh",
+            "-Duser.country=RU",
+            "-Duser.language=ru",
+            "-Duser.variant"
+        ],
+        "jdkVersion" : "21.0.6",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.6+7-LTS",
+        "warmupIterations" : 2,
+        "warmupTime" : "500 ms",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "500 ms",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "n" : "1000"
+        },
+        "primaryMetric" : {
+            "score" : 1.0608109211805479,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1.0599511759660287,
+                "50.0" : 1.0608109211805479,
+                "90.0" : 1.061670666395067,
+                "95.0" : 1.061670666395067,
+                "99.0" : 1.061670666395067,
+                "99.9" : 1.061670666395067,
+                "99.99" : 1.061670666395067,
+                "99.999" : 1.061670666395067,
+                "99.9999" : 1.061670666395067,
+                "100.0" : 1.061670666395067
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    1.0599511759660287,
+                    1.061670666395067
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "data_class.DataClassBenchmark.plainClassEquals",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/crbsnana/.jdks/jdk-21.0.6+7/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Djava.io.tmpdir=/home/crbsnana/Документы/notes/practice/build/tmp/jmh",
+            "-Duser.country=RU",
+            "-Duser.language=ru",
+            "-Duser.variant"
+        ],
+        "jdkVersion" : "21.0.6",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.6+7-LTS",
+        "warmupIterations" : 2,
+        "warmupTime" : "500 ms",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "500 ms",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "n" : "1000"
+        },
+        "primaryMetric" : {
+            "score" : 0.7554236528038669,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.7499548203065042,
+                "50.0" : 0.7554236528038669,
+                "90.0" : 0.7608924853012298,
+                "95.0" : 0.7608924853012298,
+                "99.0" : 0.7608924853012298,
+                "99.9" : 0.7608924853012298,
+                "99.99" : 0.7608924853012298,
+                "99.999" : 0.7608924853012298,
+                "99.9999" : 0.7608924853012298,
+                "100.0" : 0.7608924853012298
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    0.7499548203065042,
+                    0.7608924853012298
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "data_class.DataClassBenchmark.plainClassHashCode",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/crbsnana/.jdks/jdk-21.0.6+7/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Djava.io.tmpdir=/home/crbsnana/Документы/notes/practice/build/tmp/jmh",
+            "-Duser.country=RU",
+            "-Duser.language=ru",
+            "-Duser.variant"
+        ],
+        "jdkVersion" : "21.0.6",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.6+7-LTS",
+        "warmupIterations" : 2,
+        "warmupTime" : "500 ms",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "500 ms",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "n" : "1000"
+        },
+        "primaryMetric" : {
+            "score" : 1.0277224956033,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1.025931990146591,
+                "50.0" : 1.0277224956033,
+                "90.0" : 1.0295130010600089,
+                "95.0" : 1.0295130010600089,
+                "99.0" : 1.0295130010600089,
+                "99.9" : 1.0295130010600089,
+                "99.99" : 1.0295130010600089,
+                "99.999" : 1.0295130010600089,
+                "99.9999" : 1.0295130010600089,
+                "100.0" : 1.0295130010600089
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    1.025931990146591,
+                    1.0295130010600089
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "sealed_class.SealedClassBenchmark.plainHandle",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/crbsnana/.jdks/jdk-21.0.6+7/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Djava.io.tmpdir=/home/crbsnana/Документы/notes/practice/build/tmp/jmh",
+            "-Duser.country=RU",
+            "-Duser.language=ru",
+            "-Duser.variant"
+        ],
+        "jdkVersion" : "21.0.6",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.6+7-LTS",
+        "warmupIterations" : 2,
+        "warmupTime" : "500 ms",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "500 ms",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "n" : "10000"
+        },
+        "primaryMetric" : {
+            "score" : 9.402284764939683,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 9.401571071522532,
+                "50.0" : 9.402284764939683,
+                "90.0" : 9.402998458356834,
+                "95.0" : 9.402998458356834,
+                "99.0" : 9.402998458356834,
+                "99.9" : 9.402998458356834,
+                "99.99" : 9.402998458356834,
+                "99.999" : 9.402998458356834,
+                "99.9999" : 9.402998458356834,
+                "100.0" : 9.402998458356834
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    9.401571071522532,
+                    9.402998458356834
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "sealed_class.SealedClassBenchmark.sealedHandle",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/crbsnana/.jdks/jdk-21.0.6+7/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Djava.io.tmpdir=/home/crbsnana/Документы/notes/practice/build/tmp/jmh",
+            "-Duser.country=RU",
+            "-Duser.language=ru",
+            "-Duser.variant"
+        ],
+        "jdkVersion" : "21.0.6",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.6+7-LTS",
+        "warmupIterations" : 2,
+        "warmupTime" : "500 ms",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "500 ms",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "n" : "10000"
+        },
+        "primaryMetric" : {
+            "score" : 9.50371477070495,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 9.447127150491946,
+                "50.0" : 9.50371477070495,
+                "90.0" : 9.560302390917952,
+                "95.0" : 9.560302390917952,
+                "99.0" : 9.560302390917952,
+                "99.9" : 9.560302390917952,
+                "99.99" : 9.560302390917952,
+                "99.999" : 9.560302390917952,
+                "99.9999" : 9.560302390917952,
+                "100.0" : 9.560302390917952
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    9.447127150491946,
+                    9.560302390917952
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "suspend_fun.SuspendFunBenchmark.blockingFetch",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/crbsnana/.jdks/jdk-21.0.6+7/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Djava.io.tmpdir=/home/crbsnana/Документы/notes/practice/build/tmp/jmh",
+            "-Duser.country=RU",
+            "-Duser.language=ru",
+            "-Duser.variant"
+        ],
+        "jdkVersion" : "21.0.6",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.6+7-LTS",
+        "warmupIterations" : 2,
+        "warmupTime" : "500 ms",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "500 ms",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "n" : "1000"
+        },
+        "primaryMetric" : {
+            "score" : 0.4693832463419969,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.46925195208434956,
+                "50.0" : 0.4693832463419969,
+                "90.0" : 0.4695145405996443,
+                "95.0" : 0.4695145405996443,
+                "99.0" : 0.4695145405996443,
+                "99.9" : 0.4695145405996443,
+                "99.99" : 0.4695145405996443,
+                "99.999" : 0.4695145405996443,
+                "99.9999" : 0.4695145405996443,
+                "100.0" : 0.4695145405996443
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    0.4695145405996443,
+                    0.46925195208434956
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "suspend_fun.SuspendFunBenchmark.suspendFetch",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/crbsnana/.jdks/jdk-21.0.6+7/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Djava.io.tmpdir=/home/crbsnana/Документы/notes/practice/build/tmp/jmh",
+            "-Duser.country=RU",
+            "-Duser.language=ru",
+            "-Duser.variant"
+        ],
+        "jdkVersion" : "21.0.6",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.6+7-LTS",
+        "warmupIterations" : 2,
+        "warmupTime" : "500 ms",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "500 ms",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "n" : "1000"
+        },
+        "primaryMetric" : {
+            "score" : 1.4582685049769668,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1.4171573033707865,
+                "50.0" : 1.4582685049769668,
+                "90.0" : 1.4993797065831473,
+                "95.0" : 1.4993797065831473,
+                "99.0" : 1.4993797065831473,
+                "99.9" : 1.4993797065831473,
+                "99.99" : 1.4993797065831473,
+                "99.999" : 1.4993797065831473,
+                "99.9999" : 1.4993797065831473,
+                "100.0" : 1.4993797065831473
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    1.4993797065831473,
+                    1.4171573033707865
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "value_class.ValueClassBenchmark.genericSum",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/crbsnana/.jdks/jdk-21.0.6+7/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Djava.io.tmpdir=/home/crbsnana/Документы/notes/practice/build/tmp/jmh",
+            "-Duser.country=RU",
+            "-Duser.language=ru",
+            "-Duser.variant"
+        ],
+        "jdkVersion" : "21.0.6",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.6+7-LTS",
+        "warmupIterations" : 2,
+        "warmupTime" : "500 ms",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "500 ms",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "n" : "10000"
+        },
+        "primaryMetric" : {
+            "score" : 10.031720336387277,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 10.027183004309048,
+                "50.0" : 10.031720336387277,
+                "90.0" : 10.036257668465504,
+                "95.0" : 10.036257668465504,
+                "99.0" : 10.036257668465504,
+                "99.9" : 10.036257668465504,
+                "99.99" : 10.036257668465504,
+                "99.999" : 10.036257668465504,
+                "99.9999" : 10.036257668465504,
+                "100.0" : 10.036257668465504
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    10.036257668465504,
+                    10.027183004309048
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "value_class.ValueClassBenchmark.nullableSum",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/crbsnana/.jdks/jdk-21.0.6+7/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Djava.io.tmpdir=/home/crbsnana/Документы/notes/practice/build/tmp/jmh",
+            "-Duser.country=RU",
+            "-Duser.language=ru",
+            "-Duser.variant"
+        ],
+        "jdkVersion" : "21.0.6",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.6+7-LTS",
+        "warmupIterations" : 2,
+        "warmupTime" : "500 ms",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "500 ms",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "n" : "10000"
+        },
+        "primaryMetric" : {
+            "score" : 10.110001735663356,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 10.0435992610145,
+                "50.0" : 10.110001735663356,
+                "90.0" : 10.176404210312214,
+                "95.0" : 10.176404210312214,
+                "99.0" : 10.176404210312214,
+                "99.9" : 10.176404210312214,
+                "99.99" : 10.176404210312214,
+                "99.999" : 10.176404210312214,
+                "99.9999" : 10.176404210312214,
+                "100.0" : 10.176404210312214
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    10.0435992610145,
+                    10.176404210312214
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "value_class.ValueClassBenchmark.plainSum",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/crbsnana/.jdks/jdk-21.0.6+7/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Djava.io.tmpdir=/home/crbsnana/Документы/notes/practice/build/tmp/jmh",
+            "-Duser.country=RU",
+            "-Duser.language=ru",
+            "-Duser.variant"
+        ],
+        "jdkVersion" : "21.0.6",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.6+7-LTS",
+        "warmupIterations" : 2,
+        "warmupTime" : "500 ms",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "500 ms",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "n" : "10000"
+        },
+        "primaryMetric" : {
+            "score" : 10.052898115530992,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 10.052079157793225,
+                "50.0" : 10.052898115530992,
+                "90.0" : 10.053717073268759,
+                "95.0" : 10.053717073268759,
+                "99.0" : 10.053717073268759,
+                "99.9" : 10.053717073268759,
+                "99.99" : 10.053717073268759,
+                "99.999" : 10.053717073268759,
+                "99.9999" : 10.053717073268759,
+                "100.0" : 10.053717073268759
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    10.052079157793225,
+                    10.053717073268759
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "value_class.ValueClassBenchmark.unboxedSum",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/crbsnana/.jdks/jdk-21.0.6+7/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Djava.io.tmpdir=/home/crbsnana/Документы/notes/practice/build/tmp/jmh",
+            "-Duser.country=RU",
+            "-Duser.language=ru",
+            "-Duser.variant"
+        ],
+        "jdkVersion" : "21.0.6",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.6+7-LTS",
+        "warmupIterations" : 2,
+        "warmupTime" : "500 ms",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 2,
+        "measurementTime" : "500 ms",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "n" : "10000"
+        },
+        "primaryMetric" : {
+            "score" : 10.037625309056924,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 10.028965176423416,
+                "50.0" : 10.037625309056924,
+                "90.0" : 10.046285441690435,
+                "95.0" : 10.046285441690435,
+                "99.0" : 10.046285441690435,
+                "99.9" : 10.046285441690435,
+                "99.99" : 10.046285441690435,
+                "99.999" : 10.046285441690435,
+                "99.9999" : 10.046285441690435,
+                "100.0" : 10.046285441690435
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    10.028965176423416,
+                    10.046285441690435
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    }
+]
+
+

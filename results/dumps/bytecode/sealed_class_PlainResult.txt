@@ -1,0 +1,108 @@
+Classfile /home/crbsnana/Документы/notes/practice/build/classes/kotlin/main/sealed_class/PlainResult.class
+  Last modified 15 июн. 2026 г.; size 935 bytes
+  SHA-256 checksum 5045c7b8cec64ef599dbdf4f6336d9ff93c53b24d963233a9fd10b68f3ed1421
+  Compiled from "PlainResult.kt"
+public class sealed_class.PlainResult
+  minor version: 0
+  major version: 65
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #2                          // sealed_class/PlainResult
+  super_class: #4                         // java/lang/Object
+  interfaces: 0, fields: 1, methods: 2, attributes: 3
+Constant pool:
+   #1 = Utf8               sealed_class/PlainResult
+   #2 = Class              #1             // sealed_class/PlainResult
+   #3 = Utf8               java/lang/Object
+   #4 = Class              #3             // java/lang/Object
+   #5 = Utf8               <init>
+   #6 = Utf8               ()V
+   #7 = NameAndType        #5:#6          // "<init>":()V
+   #8 = Methodref          #4.#7          // java/lang/Object."<init>":()V
+   #9 = Utf8               this
+  #10 = Utf8               Lsealed_class/PlainResult;
+  #11 = Utf8               <clinit>
+  #12 = Utf8               sealed_class/PlainResult$Companion
+  #13 = Class              #12            // sealed_class/PlainResult$Companion
+  #14 = Utf8               (Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+  #15 = NameAndType        #5:#14         // "<init>":(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+  #16 = Methodref          #13.#15        // sealed_class/PlainResult$Companion."<init>":(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+  #17 = Utf8               Companion
+  #18 = Utf8               Lsealed_class/PlainResult$Companion;
+  #19 = NameAndType        #17:#18        // Companion:Lsealed_class/PlainResult$Companion;
+  #20 = Fieldref           #2.#19         // sealed_class/PlainResult.Companion:Lsealed_class/PlainResult$Companion;
+  #21 = Utf8               Lorg/jetbrains/annotations/NotNull;
+  #22 = Utf8               Lkotlin/Metadata;
+  #23 = Utf8               mv
+  #24 = Integer            2
+  #25 = Integer            0
+  #26 = Utf8               k
+  #27 = Integer            1
+  #28 = Utf8               xi
+  #29 = Integer            48
+  #30 = Utf8               d1
+  #31 = Utf8               \u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0006\b\u0016\u0018\u0000 \u00062\u00020\u0001:\u0003\u0004\u0005\u0006B\u0007¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0007
+  #32 = Utf8               d2
+  #33 = Utf8
+  #34 = Utf8               Ok
+  #35 = Utf8               Err
+  #36 = Utf8               practice
+  #37 = Utf8               sealed_class/PlainResult$Err
+  #38 = Class              #37            // sealed_class/PlainResult$Err
+  #39 = Utf8               sealed_class/PlainResult$Ok
+  #40 = Class              #39            // sealed_class/PlainResult$Ok
+  #41 = Utf8               PlainResult.kt
+  #42 = Utf8               RuntimeInvisibleAnnotations
+  #43 = Utf8               Code
+  #44 = Utf8               LineNumberTable
+  #45 = Utf8               LocalVariableTable
+  #46 = Utf8               InnerClasses
+  #47 = Utf8               SourceFile
+  #48 = Utf8               RuntimeVisibleAnnotations
+{
+  public static final sealed_class.PlainResult$Companion Companion;
+    descriptor: Lsealed_class/PlainResult$Companion;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    RuntimeInvisibleAnnotations:
+      0: #21()
+        org.jetbrains.annotations.NotNull
+
+  public sealed_class.PlainResult();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #8                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 3: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lsealed_class/PlainResult;
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=3, locals=0, args_size=0
+         0: new           #13                 // class sealed_class/PlainResult$Companion
+         3: dup
+         4: aconst_null
+         5: invokespecial #16                 // Method sealed_class/PlainResult$Companion."<init>":(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+         8: putstatic     #20                 // Field Companion:Lsealed_class/PlainResult$Companion;
+        11: return
+}
+InnerClasses:
+  public static final #17= #13 of #2;     // Companion=class sealed_class/PlainResult$Companion of class sealed_class/PlainResult
+  public static final #35= #38 of #2;     // Err=class sealed_class/PlainResult$Err of class sealed_class/PlainResult
+  public static final #34= #40 of #2;     // Ok=class sealed_class/PlainResult$Ok of class sealed_class/PlainResult
+SourceFile: "PlainResult.kt"
+RuntimeVisibleAnnotations:
+  0: #22(#23=[I#24,I#25,I#25],#26=I#27,#28=I#29,#30=[s#31],#32=[s#10,s#33,s#5,s#6,s#34,s#35,s#17,s#36])
+    kotlin.Metadata(
+      mv=[2,0,0]
+      k=1
+      xi=48
+      d1=["\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0006\b\u0016\u0018\u0000 \u00062\u00020\u0001:\u0003\u0004\u0005\u0006B\u0007¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0007"]
+      d2=["Lsealed_class/PlainResult;","","<init>","()V","Ok","Err","Companion","practice"]
+    )

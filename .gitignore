@@ -28,7 +28,8 @@ results/*.png
 *.md
 !README.md
 !BENCHMARK_ENV.md
-!LICENSE
+!LICENSE.md
+!results/jmh-results.md
 /AGENTS.md
 /MEMORY.md
 /DRAFT.md

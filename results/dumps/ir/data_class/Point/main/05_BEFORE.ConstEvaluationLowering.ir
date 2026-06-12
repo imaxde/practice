@@ -1,0 +1,154 @@
+// --- IR for <main> before ConstEvaluationLowering
+MODULE_FRAGMENT name:<main>
+  FILE fqName:data_class fileName:/home/crbsnana/Документы/notes/practice/src/main/kotlin/data_class/Point.kt
+    CLASS CLASS name:Point modality:FINAL visibility:public [data] superTypes:[kotlin.Any]
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:data_class.Point
+      CONSTRUCTOR visibility:public returnType:data_class.Point [primary]
+        VALUE_PARAMETER kind:Regular name:x index:0 type:kotlin.Int
+        VALUE_PARAMETER kind:Regular name:y index:1 type:kotlin.Int
+        BLOCK_BODY
+          DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () [primary] declared in kotlin.Any'
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS CLASS name:Point modality:FINAL visibility:public [data] superTypes:[kotlin.Any]' type=kotlin.Unit
+      PROPERTY name:x visibility:public modality:FINAL [val]
+        FIELD PROPERTY_BACKING_FIELD name:x type:kotlin.Int visibility:private [final]
+          EXPRESSION_BODY
+            GET_VAR 'x: kotlin.Int declared in data_class.Point.<init>' type=kotlin.Int origin=INITIALIZE_PROPERTY_FROM_PARAMETER
+        FUN DEFAULT_PROPERTY_ACCESSOR name:<get-x> visibility:public modality:FINAL returnType:kotlin.Int
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:data_class.Point
+          correspondingProperty: PROPERTY name:x visibility:public modality:FINAL [val]
+          BLOCK_BODY
+            RETURN type=kotlin.Nothing from='public final fun <get-x> (): kotlin.Int declared in data_class.Point'
+              GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:x type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+                receiver: GET_VAR '<this>: data_class.Point declared in data_class.Point.<get-x>' type=data_class.Point origin=null
+      PROPERTY name:y visibility:public modality:FINAL [val]
+        FIELD PROPERTY_BACKING_FIELD name:y type:kotlin.Int visibility:private [final]
+          EXPRESSION_BODY
+            GET_VAR 'y: kotlin.Int declared in data_class.Point.<init>' type=kotlin.Int origin=INITIALIZE_PROPERTY_FROM_PARAMETER
+        FUN DEFAULT_PROPERTY_ACCESSOR name:<get-y> visibility:public modality:FINAL returnType:kotlin.Int
+          VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:data_class.Point
+          correspondingProperty: PROPERTY name:y visibility:public modality:FINAL [val]
+          BLOCK_BODY
+            RETURN type=kotlin.Nothing from='public final fun <get-y> (): kotlin.Int declared in data_class.Point'
+              GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:y type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+                receiver: GET_VAR '<this>: data_class.Point declared in data_class.Point.<get-y>' type=data_class.Point origin=null
+      FUN name:distanceSquared visibility:public modality:FINAL returnType:kotlin.Int
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:data_class.Point
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun distanceSquared (): kotlin.Int declared in data_class.Point'
+            CALL 'public final fun plus (other: kotlin.Int): kotlin.Int [operator] declared in kotlin.Int' type=kotlin.Int origin=PLUS
+              ARG <this>: CALL 'public final fun times (other: kotlin.Int): kotlin.Int [operator] declared in kotlin.Int' type=kotlin.Int origin=MUL
+                ARG <this>: CALL 'public final fun <get-x> (): kotlin.Int declared in data_class.Point' type=kotlin.Int origin=GET_PROPERTY
+                  ARG <this>: GET_VAR '<this>: data_class.Point declared in data_class.Point.distanceSquared' type=data_class.Point origin=IMPLICIT_ARGUMENT
+                ARG other: CALL 'public final fun <get-x> (): kotlin.Int declared in data_class.Point' type=kotlin.Int origin=GET_PROPERTY
+                  ARG <this>: GET_VAR '<this>: data_class.Point declared in data_class.Point.distanceSquared' type=data_class.Point origin=IMPLICIT_ARGUMENT
+              ARG other: CALL 'public final fun times (other: kotlin.Int): kotlin.Int [operator] declared in kotlin.Int' type=kotlin.Int origin=MUL
+                ARG <this>: CALL 'public final fun <get-y> (): kotlin.Int declared in data_class.Point' type=kotlin.Int origin=GET_PROPERTY
+                  ARG <this>: GET_VAR '<this>: data_class.Point declared in data_class.Point.distanceSquared' type=data_class.Point origin=IMPLICIT_ARGUMENT
+                ARG other: CALL 'public final fun <get-y> (): kotlin.Int declared in data_class.Point' type=kotlin.Int origin=GET_PROPERTY
+                  ARG <this>: GET_VAR '<this>: data_class.Point declared in data_class.Point.distanceSquared' type=data_class.Point origin=IMPLICIT_ARGUMENT
+      FUN GENERATED_DATA_CLASS_MEMBER name:component1 visibility:public modality:FINAL returnType:kotlin.Int [operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:data_class.Point
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun component1 (): kotlin.Int [operator] declared in data_class.Point'
+            GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:x type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+              receiver: GET_VAR '<this>: data_class.Point declared in data_class.Point.component1' type=data_class.Point origin=null
+      FUN GENERATED_DATA_CLASS_MEMBER name:component2 visibility:public modality:FINAL returnType:kotlin.Int [operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:data_class.Point
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun component2 (): kotlin.Int [operator] declared in data_class.Point'
+            GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:y type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+              receiver: GET_VAR '<this>: data_class.Point declared in data_class.Point.component2' type=data_class.Point origin=null
+      FUN GENERATED_DATA_CLASS_MEMBER name:copy visibility:public modality:FINAL returnType:data_class.Point
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:data_class.Point
+        VALUE_PARAMETER kind:Regular name:x index:1 type:kotlin.Int
+          EXPRESSION_BODY
+            GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:x type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+              receiver: GET_VAR '<this>: data_class.Point declared in data_class.Point.copy' type=data_class.Point origin=null
+        VALUE_PARAMETER kind:Regular name:y index:2 type:kotlin.Int
+          EXPRESSION_BODY
+            GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:y type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+              receiver: GET_VAR '<this>: data_class.Point declared in data_class.Point.copy' type=data_class.Point origin=null
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun copy (x: kotlin.Int, y: kotlin.Int): data_class.Point declared in data_class.Point'
+            CONSTRUCTOR_CALL 'public constructor <init> (x: kotlin.Int, y: kotlin.Int) [primary] declared in data_class.Point' type=data_class.Point origin=null
+              ARG x: GET_VAR 'x: kotlin.Int declared in data_class.Point.copy' type=kotlin.Int origin=null
+              ARG y: GET_VAR 'y: kotlin.Int declared in data_class.Point.copy' type=kotlin.Int origin=null
+      FUN GENERATED_DATA_CLASS_MEMBER name:toString visibility:public modality:OPEN returnType:kotlin.String
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:data_class.Point
+        overridden:
+          public open fun toString (): kotlin.String declared in kotlin.Any
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun toString (): kotlin.String declared in data_class.Point'
+            STRING_CONCATENATION type=kotlin.String
+              CONST String type=kotlin.String value="Point("
+              CONST String type=kotlin.String value="x="
+              GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:x type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+                receiver: GET_VAR '<this>: data_class.Point declared in data_class.Point.toString' type=data_class.Point origin=null
+              CONST String type=kotlin.String value=", "
+              CONST String type=kotlin.String value="y="
+              GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:y type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+                receiver: GET_VAR '<this>: data_class.Point declared in data_class.Point.toString' type=data_class.Point origin=null
+              CONST String type=kotlin.String value=")"
+      FUN GENERATED_DATA_CLASS_MEMBER name:hashCode visibility:public modality:OPEN returnType:kotlin.Int
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:data_class.Point
+        overridden:
+          public open fun hashCode (): kotlin.Int declared in kotlin.Any
+        BLOCK_BODY
+          VAR name:result type:kotlin.Int [var]
+            CALL 'public open fun hashCode (): kotlin.Int [fake_override] declared in kotlin.Int' type=kotlin.Int origin=null
+              ARG <this>: GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:x type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+                receiver: GET_VAR '<this>: data_class.Point declared in data_class.Point.hashCode' type=data_class.Point origin=null
+          SET_VAR 'var result: kotlin.Int [var] declared in data_class.Point.hashCode' type=kotlin.Unit origin=EQ
+            CALL 'public final fun plus (other: kotlin.Int): kotlin.Int [operator] declared in kotlin.Int' type=kotlin.Int origin=null
+              ARG <this>: CALL 'public final fun times (other: kotlin.Int): kotlin.Int [operator] declared in kotlin.Int' type=kotlin.Int origin=null
+                ARG <this>: GET_VAR 'var result: kotlin.Int [var] declared in data_class.Point.hashCode' type=kotlin.Int origin=null
+                ARG other: CONST Int type=kotlin.Int value=31
+              ARG other: CALL 'public open fun hashCode (): kotlin.Int [fake_override] declared in kotlin.Int' type=kotlin.Int origin=null
+                ARG <this>: GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:y type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+                  receiver: GET_VAR '<this>: data_class.Point declared in data_class.Point.hashCode' type=data_class.Point origin=null
+          RETURN type=kotlin.Nothing from='public open fun hashCode (): kotlin.Int declared in data_class.Point'
+            GET_VAR 'var result: kotlin.Int [var] declared in data_class.Point.hashCode' type=kotlin.Int origin=null
+      FUN GENERATED_DATA_CLASS_MEMBER name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:data_class.Point
+        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+        overridden:
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean [operator] declared in kotlin.Any
+        BLOCK_BODY
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: CALL 'public final fun EQEQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQEQ
+                ARG arg0: GET_VAR '<this>: data_class.Point declared in data_class.Point.equals' type=data_class.Point origin=null
+                ARG arg1: GET_VAR 'other: kotlin.Any? declared in data_class.Point.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean [operator] declared in data_class.Point'
+                CONST Boolean type=kotlin.Boolean value=true
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: TYPE_OP type=kotlin.Boolean origin=NOT_INSTANCEOF typeOperand=data_class.Point
+                GET_VAR 'other: kotlin.Any? declared in data_class.Point.equals' type=kotlin.Any? origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean [operator] declared in data_class.Point'
+                CONST Boolean type=kotlin.Boolean value=false
+          VAR IR_TEMPORARY_VARIABLE name:tmp0_other_with_cast type:data_class.Point [val]
+            TYPE_OP type=data_class.Point origin=IMPLICIT_CAST typeOperand=data_class.Point
+              GET_VAR 'other: kotlin.Any? declared in data_class.Point.equals' type=kotlin.Any? origin=null
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: CALL 'public final fun not (): kotlin.Boolean [operator] declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+                ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+                  ARG arg0: GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:x type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+                    receiver: GET_VAR '<this>: data_class.Point declared in data_class.Point.equals' type=data_class.Point origin=null
+                  ARG arg1: GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:x type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+                    receiver: GET_VAR 'val tmp0_other_with_cast: data_class.Point [val] declared in data_class.Point.equals' type=data_class.Point origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean [operator] declared in data_class.Point'
+                CONST Boolean type=kotlin.Boolean value=false
+          WHEN type=kotlin.Unit origin=null
+            BRANCH
+              if: CALL 'public final fun not (): kotlin.Boolean [operator] declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+                ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+                  ARG arg0: GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:y type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+                    receiver: GET_VAR '<this>: data_class.Point declared in data_class.Point.equals' type=data_class.Point origin=null
+                  ARG arg1: GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:y type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+                    receiver: GET_VAR 'val tmp0_other_with_cast: data_class.Point [val] declared in data_class.Point.equals' type=data_class.Point origin=null
+              then: RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean [operator] declared in data_class.Point'
+                CONST Boolean type=kotlin.Boolean value=false
+          RETURN type=kotlin.Nothing from='public open fun equals (other: kotlin.Any?): kotlin.Boolean [operator] declared in data_class.Point'
+            CONST Boolean type=kotlin.Boolean value=true

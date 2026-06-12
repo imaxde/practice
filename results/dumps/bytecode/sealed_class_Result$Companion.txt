@@ -1,0 +1,165 @@
+Classfile /home/crbsnana/Документы/notes/practice/build/classes/kotlin/main/sealed_class/Result$Companion.class
+  Last modified 15 июн. 2026 г.; size 1372 bytes
+  SHA-256 checksum 04dec7901cd041b54fd72cb9da5962deb94879b031c2bab21f0735da2aa7f32e
+  Compiled from "Result.kt"
+public final class sealed_class.Result$Companion
+  minor version: 0
+  major version: 65
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #2                          // sealed_class/Result$Companion
+  super_class: #4                         // java/lang/Object
+  interfaces: 0, fields: 0, methods: 3, attributes: 3
+Constant pool:
+   #1 = Utf8               sealed_class/Result$Companion
+   #2 = Class              #1             // sealed_class/Result$Companion
+   #3 = Utf8               java/lang/Object
+   #4 = Class              #3             // java/lang/Object
+   #5 = Utf8               <init>
+   #6 = Utf8               ()V
+   #7 = NameAndType        #5:#6          // "<init>":()V
+   #8 = Methodref          #4.#7          // java/lang/Object."<init>":()V
+   #9 = Utf8               this
+  #10 = Utf8               Lsealed_class/Result$Companion;
+  #11 = Utf8               handle
+  #12 = Utf8               (Lsealed_class/Result;)I
+  #13 = Utf8               Lorg/jetbrains/annotations/NotNull;
+  #14 = Utf8               r
+  #15 = String             #14            // r
+  #16 = Utf8               kotlin/jvm/internal/Intrinsics
+  #17 = Class              #16            // kotlin/jvm/internal/Intrinsics
+  #18 = Utf8               checkNotNullParameter
+  #19 = Utf8               (Ljava/lang/Object;Ljava/lang/String;)V
+  #20 = NameAndType        #18:#19        // checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+  #21 = Methodref          #17.#20        // kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+  #22 = Utf8               sealed_class/Result$Ok
+  #23 = Class              #22            // sealed_class/Result$Ok
+  #24 = Utf8               getValue
+  #25 = Utf8               ()I
+  #26 = NameAndType        #24:#25        // getValue:()I
+  #27 = Methodref          #23.#26        // sealed_class/Result$Ok.getValue:()I
+  #28 = Utf8               sealed_class/Result$Err
+  #29 = Class              #28            // sealed_class/Result$Err
+  #30 = Utf8               kotlin/NoWhenBranchMatchedException
+  #31 = Class              #30            // kotlin/NoWhenBranchMatchedException
+  #32 = Methodref          #31.#7         // kotlin/NoWhenBranchMatchedException."<init>":()V
+  #33 = Utf8               Lsealed_class/Result;
+  #34 = Utf8               sealed_class/Result
+  #35 = Class              #34            // sealed_class/Result
+  #36 = Utf8               (Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+  #37 = Methodref          #2.#7          // sealed_class/Result$Companion."<init>":()V
+  #38 = Utf8               $constructor_marker
+  #39 = Utf8               Lkotlin/jvm/internal/DefaultConstructorMarker;
+  #40 = Utf8               Lkotlin/Metadata;
+  #41 = Utf8               mv
+  #42 = Integer            2
+  #43 = Integer            0
+  #44 = Utf8               k
+  #45 = Integer            1
+  #46 = Utf8               xi
+  #47 = Integer            48
+  #48 = Utf8               d1
+  #49 = Utf8               \u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007¨\u0006\b
+  #50 = Utf8               d2
+  #51 = Utf8
+  #52 = Utf8               practice
+  #53 = Utf8               Companion
+  #54 = Utf8               Ok
+  #55 = Utf8               Result.kt
+  #56 = Utf8               Code
+  #57 = Utf8               LineNumberTable
+  #58 = Utf8               LocalVariableTable
+  #59 = Utf8               StackMapTable
+  #60 = Utf8               RuntimeInvisibleParameterAnnotations
+  #61 = Utf8               InnerClasses
+  #62 = Utf8               SourceFile
+  #63 = Utf8               RuntimeVisibleAnnotations
+{
+  private sealed_class.Result$Companion();
+    descriptor: ()V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #8                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 7: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lsealed_class/Result$Companion;
+
+  public final int handle(sealed_class.Result);
+    descriptor: (Lsealed_class/Result;)I
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=3, args_size=2
+         0: aload_1
+         1: ldc           #15                 // String r
+         3: invokestatic  #21                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+         6: aload_1
+         7: astore_2
+         8: aload_2
+         9: instanceof    #23                 // class sealed_class/Result$Ok
+        12: ifeq          25
+        15: aload_1
+        16: checkcast     #23                 // class sealed_class/Result$Ok
+        19: invokevirtual #27                 // Method sealed_class/Result$Ok.getValue:()I
+        22: goto          44
+        25: aload_2
+        26: instanceof    #29                 // class sealed_class/Result$Err
+        29: ifeq          36
+        32: iconst_m1
+        33: goto          44
+        36: new           #31                 // class kotlin/NoWhenBranchMatchedException
+        39: dup
+        40: invokespecial #32                 // Method kotlin/NoWhenBranchMatchedException."<init>":()V
+        43: athrow
+        44: ireturn
+      StackMapTable: number_of_entries = 3
+        frame_type = 252 /* append */
+          offset_delta = 25
+          locals = [ class sealed_class/Result ]
+        frame_type = 10 /* same */
+        frame_type = 71 /* same_locals_1_stack_item */
+          stack = [ int ]
+      LineNumberTable:
+        line 8: 6
+        line 9: 8
+        line 10: 25
+        line 8: 36
+        line 11: 44
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      45     0  this   Lsealed_class/Result$Companion;
+            0      45     1     r   Lsealed_class/Result;
+    RuntimeInvisibleParameterAnnotations:
+      parameter 0:
+        0: #13()
+          org.jetbrains.annotations.NotNull
+
+  public sealed_class.Result$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+    descriptor: (Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+    flags: (0x1001) ACC_PUBLIC, ACC_SYNTHETIC
+    Code:
+      stack=1, locals=2, args_size=2
+         0: aload_0
+         1: invokespecial #37                 // Method "<init>":()V
+         4: return
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lsealed_class/Result$Companion;
+            0       5     1 $constructor_marker   Lkotlin/jvm/internal/DefaultConstructorMarker;
+}
+InnerClasses:
+  public static final #53= #2 of #35;     // Companion=class sealed_class/Result$Companion of class sealed_class/Result
+  public static final #54= #23 of #35;    // Ok=class sealed_class/Result$Ok of class sealed_class/Result
+SourceFile: "Result.kt"
+RuntimeVisibleAnnotations:
+  0: #40(#41=[I#42,I#43,I#43],#44=I#45,#46=I#47,#48=[s#49],#50=[s#10,s#51,s#5,s#6,s#11,s#51,s#14,s#33,s#52])
+    kotlin.Metadata(
+      mv=[2,0,0]
+      k=1
+      xi=48
+      d1=["\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007¨\u0006\b"]
+      d2=["Lsealed_class/Result$Companion;","","<init>","()V","handle","","r","Lsealed_class/Result;","practice"]
+    )

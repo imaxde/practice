@@ -1,0 +1,106 @@
+Classfile /home/crbsnana/Документы/notes/practice/build/classes/kotlin/main/suspend_fun/FetchKt.class
+  Last modified 15 июн. 2026 г.; size 1017 bytes
+  SHA-256 checksum 5ac9f39a7d8e5c6a247a454bc5d4ffddbe7c865ce108902003cc6bea595b0de1
+  Compiled from "Fetch.kt"
+public final class suspend_fun.FetchKt
+  minor version: 0
+  major version: 65
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #2                          // suspend_fun/FetchKt
+  super_class: #4                         // java/lang/Object
+  interfaces: 0, fields: 0, methods: 2, attributes: 2
+Constant pool:
+   #1 = Utf8               suspend_fun/FetchKt
+   #2 = Class              #1             // suspend_fun/FetchKt
+   #3 = Utf8               java/lang/Object
+   #4 = Class              #3             // java/lang/Object
+   #5 = Utf8               fetch
+   #6 = Utf8               (ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+   #7 = Utf8               (ILkotlin/coroutines/Continuation<-Ljava/lang/Integer;>;)Ljava/lang/Object;
+   #8 = Utf8               Lorg/jetbrains/annotations/Nullable;
+   #9 = Utf8               Lorg/jetbrains/annotations/NotNull;
+  #10 = Utf8               kotlin/coroutines/jvm/internal/Boxing
+  #11 = Class              #10            // kotlin/coroutines/jvm/internal/Boxing
+  #12 = Utf8               boxInt
+  #13 = Utf8               (I)Ljava/lang/Integer;
+  #14 = NameAndType        #12:#13        // boxInt:(I)Ljava/lang/Integer;
+  #15 = Methodref          #11.#14        // kotlin/coroutines/jvm/internal/Boxing.boxInt:(I)Ljava/lang/Integer;
+  #16 = Utf8               id
+  #17 = Utf8               I
+  #18 = Utf8               $completion
+  #19 = Utf8               Lkotlin/coroutines/Continuation;
+  #20 = Utf8               fetchBlocking
+  #21 = Utf8               (I)I
+  #22 = Utf8               Lkotlin/Metadata;
+  #23 = Utf8               mv
+  #24 = Integer            2
+  #25 = Integer            0
+  #26 = Utf8               k
+  #27 = Utf8               xi
+  #28 = Integer            48
+  #29 = Utf8               d1
+  #30 = Utf8               \u0000\n\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\u001a\u0016\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\u0086@¢\u0006\u0002\u0010\u0003\u001a\u000e\u0010\u0004\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001¨\u0006\u0005
+  #31 = Utf8               d2
+  #32 = Utf8
+  #33 = Utf8               practice
+  #34 = Utf8               Fetch.kt
+  #35 = Utf8               Code
+  #36 = Utf8               LineNumberTable
+  #37 = Utf8               LocalVariableTable
+  #38 = Utf8               Signature
+  #39 = Utf8               RuntimeInvisibleAnnotations
+  #40 = Utf8               RuntimeInvisibleParameterAnnotations
+  #41 = Utf8               SourceFile
+  #42 = Utf8               RuntimeVisibleAnnotations
+{
+  public static final java.lang.Object fetch(int, kotlin.coroutines.Continuation<? super java.lang.Integer>);
+    descriptor: (ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    Code:
+      stack=2, locals=2, args_size=2
+         0: iload_0
+         1: iconst_2
+         2: imul
+         3: invokestatic  #15                 // Method kotlin/coroutines/jvm/internal/Boxing.boxInt:(I)Ljava/lang/Integer;
+         6: areturn
+      LineNumberTable:
+        line 4: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       7     0    id   I
+            0       7     1 $completion   Lkotlin/coroutines/Continuation;
+    Signature: #7                           // (ILkotlin/coroutines/Continuation<-Ljava/lang/Integer;>;)Ljava/lang/Object;
+    RuntimeInvisibleAnnotations:
+      0: #8()
+        org.jetbrains.annotations.Nullable
+    RuntimeInvisibleParameterAnnotations:
+      parameter 0:
+      parameter 1:
+        0: #9()
+          org.jetbrains.annotations.NotNull
+
+  public static final int fetchBlocking(int);
+    descriptor: (I)I
+    flags: (0x0019) ACC_PUBLIC, ACC_STATIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: iload_0
+         1: iconst_2
+         2: imul
+         3: ireturn
+      LineNumberTable:
+        line 7: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       4     0    id   I
+}
+SourceFile: "Fetch.kt"
+RuntimeVisibleAnnotations:
+  0: #22(#23=[I#24,I#25,I#25],#26=I#24,#27=I#28,#29=[s#30],#31=[s#5,s#32,s#16,s#6,s#20,s#33])
+    kotlin.Metadata(
+      mv=[2,0,0]
+      k=2
+      xi=48
+      d1=["\u0000\n\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\u001a\u0016\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\u0086@¢\u0006\u0002\u0010\u0003\u001a\u000e\u0010\u0004\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001¨\u0006\u0005"]
+      d2=["fetch","","id","(ILkotlin/coroutines/Continuation;)Ljava/lang/Object;","fetchBlocking","practice"]
+    )
