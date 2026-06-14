@@ -28,11 +28,11 @@ jmh {
 
     benchmarkMode = listOf("avgt")
     timeUnit = "us"
-    iterations = 2
-    warmupIterations = 2
-    timeOnIteration = "500ms"
-    warmup = "500ms"
-    fork = 1
+    iterations = 5
+    warmupIterations = 5
+    timeOnIteration = "1s"
+    warmup = "1s"
+    fork = 3
     warmupForks = 1
     threads = 1
     resultFormat = "JSON"

@@ -36,12 +36,14 @@ Tiered compilation отключён, чтобы код сразу попадал
 ## Параметры JMH
 
 ```kotlin
-@Fork(5)
+@Fork(3)
 @Warmup(iterations = 5, time = 1, timeUnit = TimeUnit.SECONDS)
 @Measurement(iterations = 5, time = 1, timeUnit = TimeUnit.SECONDS)
 @BenchmarkMode(Mode.AverageTime)
 @OutputTimeUnit(TimeUnit.MICROSECONDS)
 ```
+
+Зафиксировано в `build.gradle.kts` (`jmh { }` блок). Привязка JMH-процесса к одному ядру через `taskset -c 0`.
 
 ## Методика
 

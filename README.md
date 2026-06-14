@@ -16,17 +16,17 @@
 | Компонент | Версия |
 |---|---|
 | Kotlin | 2.0.21 |
-| OpenJDK | 21.0.2 |
-| GraalVM CE | 21.0.2 |
+| OpenJDK (Temurin) | 21.0.6 |
+| GraalVM CE | 24.0.2 |
 | JMH | 1.37 |
 
 ## Сборка и запуск
 
 ### Требования
 
-- OpenJDK 21 (`java -version` должен выводить `21.x`)
-- GraalVM CE 21 для прогона под Graal (`JAVA_HOME=/path/to/graalvm`)
-- Kotlin 2.0.21 (`kotlinc -version`)
+- OpenJDK 21 или GraalVM CE 21+
+- Kotlin 2.0.21 (поставляется через `gradle` wrapper — компилируется из исходников)
+- Gradle 8.14.3 (через `./gradlew`)
 
 ### Сборка проекта
 
@@ -36,34 +36,39 @@
 
 ### Снятие IR- и байткод-дампов
 
+Перед запуском скриптов укажите путь к `kotlinc` и `JAVA_HOME` через переменные окружения:
+
 ```bash
+export KOTLINC=/path/to/kotlinc
+export JAVA_HOME=/path/to/jdk-21
 ./tools/dump_ir.sh
 ./tools/dump_bytecode.sh
 ```
 
-Результаты сохраняются в `results/dumps/`.
+Результаты сохраняются в `results/dumps/ir/` и `results/dumps/bytecode/`.
 
 ### Запуск JMH-бенчмарков
 
 ```bash
 # под C2 (OpenJDK 21)
-./tools/run_benchmarks.sh c2
+export JAVA_HOME=/path/to/jdk-21
+./gradlew jmh
 
 # под Graal
-./tools/run_benchmarks.sh graal
+export JAVA_HOME=/path/to/graalvm
+./gradlew jmh
 ```
 
-Результаты в JSON сохраняются в `results/jmh/`, агрегированные таблицы — в `results/tables/`.
+Результаты в JSON сохраняются в `build/results/jmh/results.json`. После прогона скопируйте:
+
+```bash
+cp build/results/jmh/results.json results/jmh/c2.json   # для OpenJDK
+cp build/results/jmh/results.json results/jmh/graal.json # для Graal
+```
 
 ## Воспроизводимость
 
-Все версии и флаги зафиксированы в [`BENCHMARK_ENV.md`](BENCHMARK_ENV.md). Для точного воспроизведения результатов используйте те же версии JDK, GraalVM, Kotlin и те же флаги JVM:
-
-```
--Xmx2g -Xms2g -XX:+UseG1GC -XX:-TieredCompilation
-```
-
-JMH-параметры: `@Fork(5)`, `@Warmup(iterations = 5, time = 1s)`, `@Measurement(iterations = 5, time = 1s)`.
+Все версии и флаги зафиксированы в [`BENCHMARK_ENV.md`](BENCHMARK_ENV.md). JMH-параметры: `@Fork(3) @Warmup(iterations=5,time=1s) @Measurement(iterations=5,time=1s)`. JVM-флаги: `-Xmx2g -Xms2g -XX:+UseG1GC`. Привязка к одному ядру: `taskset -c 0`.
 
 ## Структура отчёта
 
@@ -71,10 +76,10 @@ JMH-параметры: `@Fork(5)`, `@Warmup(iterations = 5, time = 1s)`, `@Meas
 
 ```bash
 xelatex report.tex
-bibtex report
-xelatex report.tex
 xelatex report.tex
 ```
+
+(Двукратная компиляция для разрешения перекрёстных ссылок; BibTeX не требуется — список литературы встроен в `thebibliography`.)
 
 ## Лицензия
 
