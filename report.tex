@@ -32,6 +32,8 @@
 \usepackage{hyperref}
 \usepackage{bookmark}
 \usepackage{csquotes}
+\usepackage{graphicx}
+\usepackage{caption}
 \usepackage{booktabs}
 
 \title{Сравнение и анализ оптимизаций компилятора Kotlin 2.x на уровне IR-lowering и их взаимодействия с JIT-компиляторами JVM}
@@ -117,7 +119,7 @@ IR-дампы (8 файлов, \texttt{results/dumps/ir/}) и байткод-д�
 \footnotesize
 \begin{tabular}{lrrrr}
 \toprule
-Бенчмарк (N=100000) & C2, \textmu s/op & GraalVM 24, \textmu s/op & $\Delta$, \% & CI перекр. \\
+Бенчмарк (N=100000) & C2, мкс/оп & GraalVM 24, мкс/оп & $\Delta$, \% & CI перекр. \\
 \midrule
 \texttt{dataClassEquals} & 133{,}71 $\pm$ 7{,}64 & 131{,}51 $\pm$ 1{,}99 & $-1{,}6$ & да \\
 \texttt{dataClassHashCode} & 133{,}77 $\pm$ 2{,}55 & 138{,}05 $\pm$ 3{,}45 & $+3{,}2$ & да \\
@@ -133,6 +135,12 @@ IR-дампы (8 файлов, \texttt{results/dumps/ir/}) и байткод-д�
 \texttt{plainSum} & 111{,}67 $\pm$ 1{,}41 & 121{,}09 $\pm$ 1{,}55 & $+8{,}4$ & нет \\
 \bottomrule
 \end{tabular}
+\end{center}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{results/plots/c2_vs_graal.png}
+
+\small Рис.~1. Сравнение C2 (OpenJDK 21) и GraalVM 24.0.2, N=100000. Метрика — AverageTime, мкс/оп, меньше — лучше.
 \end{center}
 
 \textbf{Выводы.} \texttt{data class} и \texttt{sealed class} статистически неразличимы от наивных аналогов (CI перекрываются) на всех N. \texttt{value class} в generic-контексте (\texttt{genericSum} через \texttt{List<Number>}) даёт 21--38\% штрафа относительно unboxed-варианта~--- JIT не компенсирует boxing. C2 быстрее GraalVM на 7--25\% для \texttt{value class} (включая \texttt{genericSum}: +25\%) и медленнее на 33\% для \texttt{suspendFetch}; на \texttt{data class} и \texttt{sealed class} C2 и GraalVM эквивалентны ($\pm 7\%$, CI перекрываются). Стабильного преимущества GraalVM относительно C2 на исследуемых микротестах не зафиксировано. Разделение вклада AOT и JIT напрямую требует прогона с отключённым JIT (\texttt{-Xint}), что выходит за рамки текущей работы.
