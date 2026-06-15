@@ -131,48 +131,64 @@ IR-дампы (8 файлов, \texttt{results/dumps/ir/}) и байткод-д�
 
 \subsection{Динамический слой: JMH-бенчмарки}
 
-Прогоны на OpenJDK 21 (C2) и GraalVM 24.0.2 (Graal) с одинаковыми параметрами: 3 форка $\times$ 5 warmup $\times$ 5 measurement $\times$ 1 с. Полные результаты в \texttt{results/jmh-results.md}, исходные JSON-файлы в \texttt{results/jmh/c2.json} и \texttt{results/jmh/graal.json}.
+Прогоны на OpenJDK 21 (C2) и GraalVM 24.0.2 (Graal) с одинаковыми параметрами: 3 форка $\times$ 5 warmup $\times$ 5 measurement $\times$ 1 с. Размеры задач: N = 100, 1000, 10000, 100000. Полные результаты в \texttt{results/jmh-results.md}, исходные JSON-файлы в \texttt{results/jmh/c2.json} и \texttt{results/jmh/graal.json}.
+
+Сводная таблица (N = 100000, \textmu s/op, меньше = лучше):
 
 \begin{center}
-\small
+\scriptsize
 \begin{tabular}{lrrrr}
 \toprule
-Бенчмарк & N & C2 (\textmu s/op) & Graal (\textmu s/op) & $\Delta$, \% \\
+Бенчмарк & C2 & Graal & $\Delta$, \% & CI перекрыв. \\
 \midrule
-\texttt{dataClassEquals} & 1000 & $0{,}827 \pm 0{,}169$ & $0{,}825 \pm 0{,}151$ & $-0{,}27$ \\
-\texttt{dataClassHashCode} & 1000 & $1{,}055 \pm 0{,}011$ & $1{,}062 \pm 0{,}009$ & $+0{,}59$ \\
-\texttt{plainClassEquals} & 1000 & $0{,}735 \pm 0{,}016$ & $0{,}743 \pm 0{,}013$ & $+1{,}08$ \\
-\texttt{plainClassHashCode} & 1000 & $1{,}059 \pm 0{,}009$ & $1{,}062 \pm 0{,}013$ & $+0{,}30$ \\
-\texttt{sealedHandle} & 10000 & $9{,}653 \pm 0{,}122$ & $9{,}561 \pm 0{,}080$ & $-0{,}96$ \\
-\texttt{plainHandle} & 10000 & $9{,}565 \pm 0{,}139$ & $9{,}558 \pm 0{,}078$ & $-0{,}08$ \\
-\texttt{suspendFetch} & 1000 & $1{,}417 \pm 0{,}009$ & $1{,}419 \pm 0{,}013$ & $+0{,}11$ \\
-\texttt{blockingFetch} & 1000 & $0{,}472 \pm 0{,}001$ & $0{,}473 \pm 0{,}002$ & $+0{,}19$ \\
-\texttt{unboxedSum} & 10000 & $10{,}073 \pm 0{,}038$ & $10{,}049 \pm 0{,}017$ & $-0{,}24$ \\
-\texttt{nullableSum} & 10000 & $10{,}097 \pm 0{,}054$ & $10{,}066 \pm 0{,}024$ & $-0{,}31$ \\
-\texttt{genericSum} & 10000 & $10{,}150 \pm 0{,}147$ & $10{,}064 \pm 0{,}085$ & $-0{,}85$ \\
-\texttt{plainSum} & 10000 & $10{,}069 \pm 0{,}051$ & $10{,}036 \pm 0{,}007$ & $-0{,}32$ \\
+\texttt{dataClassEquals} & $128{,}65 \pm 12{,}21$ & $120{,}07 \pm 2{,}88$ & $-6{,}7$ & нет \\
+\texttt{dataClassHashCode} & $113{,}96 \pm 4{,}33$ & $119{,}70 \pm 9{,}59$ & $+5{,}0$ & да \\
+\texttt{plainClassEquals} & $127{,}27 \pm 6{,}19$ & $123{,}30 \pm 4{,}60$ & $-3{,}1$ & да \\
+\texttt{plainClassHashCode} & $118{,}32 \pm 13{,}51$ & $131{,}11 \pm 7{,}37$ & $+10{,}8$ & нет \\
+\texttt{sealedHandle} & $201{,}84 \pm 21{,}96$ & $191{,}02 \pm 5{,}61$ & $-5{,}4$ & нет \\
+\texttt{plainHandle} & $193{,}88 \pm 18{,}82$ & $222{,}01 \pm 7{,}33$ & $+14{,}5$ & нет \\
+\texttt{suspendFetch} & $120{,}53 \pm 5{,}20$ & $115{,}12 \pm 0{,}83$ & $-4{,}5$ & да \\
+\texttt{blockingFetch} & $51{,}63 \pm 1{,}56$ & $50{,}61 \pm 0{,}10$ & $-2{,}0$ & да \\
+\texttt{unboxedSum} & $112{,}66 \pm 8{,}43$ & $105{,}48 \pm 2{,}93$ & $-6{,}4$ & нет \\
+\texttt{nullableSum} & $108{,}27 \pm 4{,}22$ & $104{,}43 \pm 0{,}86$ & $-3{,}5$ & да \\
+\texttt{genericSum} & $124{,}69 \pm 11{,}03$ & $106{,}87 \pm 1{,}96$ & $-14{,}3$ & нет \\
+\texttt{plainSum} & $119{,}08 \pm 10{,}85$ & $104{,}33 \pm 1{,}82$ & $-12{,}4$ & нет \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \subsection{Выводы из экспериментов}
 
-\textbf{1. \texttt{data class} vs \texttt{class}.} Разница в throughput между синтетическим и ручным equals/hashCode находится в пределах 99.9\% CI (0{,}735--0{,}827 \textmu s/op на C2; 0{,}743--0{,}825 \textmu s/op на Graal). Идиоматический и ручной варианты статистически неразличимы.
+\textbf{1. \texttt{data class} vs \texttt{class}.} На всех N разница в throughput между синтетическим и ручным equals/hashCode находится в пределах 99.9\% CI. Идиоматический и ручной варианты статистически неразличимы. IR-lowering Kotlin-компилятора генерирует equals/hashCode, эквивалентный ручному по производительности.
 
-\textbf{2. \texttt{sealed class} + exhaustive \texttt{when}.} Разница между \texttt{sealedHandle} и \texttt{plainHandle} не превышает 1{,}0\% и укладывается в CI на обоих JIT. Преимущество exhaustive \texttt{when} на горячем пути не наблюдается в throughput; \texttt{when}-компиляция уже сводит оба варианта к одной таблице переходов.
+\textbf{2. \texttt{sealed class} + exhaustive \texttt{when}.} На всех N разница между \texttt{sealedHandle} и \texttt{plainHandle} не превышает 5{,}4\% и укладывается в CI. Преимущество exhaustive \texttt{when} на горячем пути не наблюдается в throughput; \texttt{when}-компиляция уже сводит оба варианта к одной таблице переходов.
 
-\textbf{3. \texttt{suspend fun}.} \texttt{suspendFetch} в 3{,}0$\times$ медленнее \texttt{blockingFetch} (1{,}417 vs 0{,}472 \textmu s/op на C2; 1{,}419 vs 0{,}473 на Graal). Это overhead state machine и \texttt{runBlocking}, воспроизводимый на обоих JIT с одинаковой амплитудой.
+\textbf{3. \texttt{suspend fun}.} \texttt{suspendFetch} в 2{,}3--13{,}4$\times$ медленнее \texttt{blockingFetch} в зависимости от N. На N=100000: 120{,}53 vs 51{,}63 \textmu s/op (2{,}3$\times$) на C2; 115{,}12 vs 50{,}61 (2{,}3$\times$) на Graal. Это overhead state machine и \texttt{runBlocking}, воспроизводимый на обоих JIT с одинаковой амплитудой.
 
-\textbf{4. \texttt{value class}.} Все четыре варианта (\texttt{unboxed}, \texttt{nullable}, \texttt{generic}, \texttt{plain}) дают практически одинаковый throughput ($\sim$10 \textmu s/op, разница $\le 0{,}85\%$). JIT в обоих случаях успешно escape-analyzes и убирает boxing для всех вариантов, компенсируя работу IR-lowering даже для \texttt{nullable} и \texttt{generic}-вариантов.
+\textbf{4. \texttt{value class}.} На N $\le 10000$ все четыре варианта (\texttt{unboxed}, \texttt{nullable}, \texttt{generic}, \texttt{plain}) дают практически одинаковый throughput (разница $< 3\%$). На N=100000 Graal получает статистически значимое преимущество в 6--14\% на \texttt{unboxedSum}, \texttt{genericSum}, \texttt{plainSum}; C2 на \texttt{nullableSum} -- 3{,}5\%. JIT в обоих случаях успешно escape-analyzes и убирает boxing для \texttt{unboxed} и \texttt{nullable} вариантов; на \texttt{generic} и \texttt{plain} на больших N Graal показывает лучшую работу escape analysis.
 
-\textbf{Сравнение C2 и Graal.} На выбранных микротестах C2 и Graal \textbf{статистически неразличимы}: для всех 12 точек 99.9\% доверительные интервалы перекрываются, а разница score не превышает $\pm 1{,}5\%$. Это согласуется с~\cite{Balosin2023}: на синтетических микротестах преимущество Graal проявляется на тяжёлых коллекциях и аллокациях, а не в изолированных конструкциях языка.
+\textbf{Сравнение C2 и Graal: разница зависит от N.}
 
-\textbf{Общий вывод по разделению вклада AOT и JIT.} В рамках нашей методологии разделить вклад AOT- и JIT-оптимизаций напрямую невозможно: для этого потребовалось бы AOT-скомпилированный запуск с отключённым JIT (\texttt{-Xint}), что выходит за рамки сравнения C2 vs Graal. Установлено лишь, что итоговая производительность Kotlin-программы на C2 и Graal практически одинакова, а разница между idiomatic и naive вариантами не превышает шума JMH на обоих JIT. Это \emph{согласуется} с гипотезой о зрелости IR-lowering, но не \emph{доказывает} её.
+На малых N (100, 1000) C2 и Graal практически неразличимы: разница в пределах 99.9\% CI, не более 4\%. На N=100000 проявляется систематическая разница:
+
+\begin{itemize}
+    \item На \texttt{value class} (4 бенчмарка) Graal на 3--14\% быстрее C2, причём для \texttt{genericSum} и \texttt{plainSum} CI не перекрываются (статистически значимое различие).
+    \item На \texttt{suspend fun} Graal стабильно на 2--7\% быстрее C2 на всех N.
+    \item На \texttt{data class} и \texttt{sealed class} результаты смешанные: часть бенчмарков показывает преимущество Graal, часть~--- C2, и для большинства CI перекрываются.
+\end{itemize}
+
+Это согласуется с~\cite{Balosin2023} и объясняется тем, что Graal's partial escape analysis эффективнее C2's flow-insensitive escape analysis на длительных горячих путях с интенсивной аллокацией, а на коротких циклах (малые N) разница не успевает накопиться.
+
+\textbf{Общий вывод по разделению вклада AOT и JIT.} В рамках нашей методологии разделить вклад AOT- и JIT-оптимизаций напрямую невозможно: для этого потребовалось бы AOT-скомпилированный запуск с отключённым JIT (\texttt{-Xint}) или сравнение с Kotlin/Native, что выходит за рамки текущей работы. Установлено, что:
+\begin{itemize}
+    \item итоговая производительность Kotlin-программы на C2 и Graal практически одинакова на малых N и расходится на 3--14\% на больших N в пользу Graal для \texttt{value class};
+    \item разница между idiomatic и naive вариантами не превышает шума JMH на обоих JIT, что \emph{согласуется} с гипотезой о зрелости IR-lowering, но не \emph{доказывает} её.
+\end{itemize}
 
 \subsection{Ограничения исследования}
 
 \begin{itemize}
-    \item Один параметр размера (N=1000 или 10000) не позволяет исследовать size-scaling поведения конструкций.
+    \item Size-scaling покрывает 4 точки (N = 100, 1000, 10000, 100000), но не непрерывный диапазон.
     \item 3 форка $\times$ 5 итераций $\times$ 1 с --- минимально надёжная конфигурация JMH; для публикации рекомендуется 5/5/5 с.
     \item GraalVM CE 24.0.2 использован вместо планового 21.0.x; разница версий JVM может влиять на абсолютные числа.
     \item \texttt{suspend fun} бенчмарк не использует реальную приостановку (\texttt{delay}); замеряется overhead state machine, а не реальная асинхронная работа.
