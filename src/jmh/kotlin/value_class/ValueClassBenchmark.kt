@@ -15,8 +15,7 @@ import java.util.concurrent.TimeUnit
 @BenchmarkMode(Mode.AverageTime)
 @OutputTimeUnit(TimeUnit.MICROSECONDS)
 open class ValueClassBenchmark {
-
-    @Param("10000")
+    @Param("100", "1000", "10000", "100000")
     var n: Int = 0
 
     private lateinit var meters: Array<Meters>

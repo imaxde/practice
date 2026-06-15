@@ -1,6 +1,9 @@
 package data_class
 
-class PlainPoint(val x: Int, val y: Int) {
+class PlainPoint(
+    val x: Int,
+    val y: Int,
+) {
     fun distanceSquared(): Int = x * x + y * y
 
     override fun equals(other: Any?): Boolean {

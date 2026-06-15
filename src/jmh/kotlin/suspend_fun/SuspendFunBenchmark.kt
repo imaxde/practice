@@ -15,16 +15,16 @@ import java.util.concurrent.TimeUnit
 @BenchmarkMode(Mode.AverageTime)
 @OutputTimeUnit(TimeUnit.MICROSECONDS)
 open class SuspendFunBenchmark {
-
-    @Param("1000")
+    @Param("100", "1000", "10000", "100000")
     var n: Int = 0
 
     @Benchmark
-    fun suspendFetch(bh: Blackhole) = runBlocking {
-        var s = 0
-        for (i in 0 until n) s += fetch(i)
-        bh.consume(s)
-    }
+    fun suspendFetch(bh: Blackhole) =
+        runBlocking {
+            var s = 0
+            for (i in 0 until n) s += fetch(i)
+            bh.consume(s)
+        }
 
     @Benchmark
     fun blockingFetch(bh: Blackhole) {
