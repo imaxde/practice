@@ -1,6 +1,7 @@
 plugins {
     kotlin("jvm") version "2.0.21"
     id("me.champeau.jmh") version "0.7.2"
+    id("org.jlleitschuh.gradle.ktlint") version "12.1.1"
 }
 
 group = "ru.spbu.practice"
@@ -19,6 +20,11 @@ dependencies {
 
 kotlin {
     jvmToolchain(21)
+}
+
+ktlint {
+    version.set("1.5.0")
+    disabledRules.set(setOf("package-name"))
 }
 
 jmh {
