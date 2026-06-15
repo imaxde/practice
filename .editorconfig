@@ -1,0 +1,14 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{kt,kts}]
+# ktlint standard rules
+ktlint_code_style = ktlint_official
+
+# Allow underscores in package names (we use snake_case for topic grouping: data_class, value_class, ...)
+ktlint_standard_package-name = disabled
