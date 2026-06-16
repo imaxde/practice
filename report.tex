@@ -52,7 +52,7 @@
 
 \section{Введение}
 
-Настоящая работа~--- учебная программно-инженерная практика, посвящённая сравнению оптимизаций компилятора Kotlin 2.x и JIT-компиляторов JVM. Цель~--- выявить, какая часть итоговой производительности Kotlin-программы определяется IR-lowering проходами компилятора, а какая~--- работой JIT, и где их вклад расходится. Артефакт работы~--- воспроизводимая методика и набор бенчмарков.
+Настоящая работа~--- учебная программно-инженерная практика, посвящённая сравнению оптимизаций компилятора Kotlin 2.x и JIT-компиляторов JVM. Цель~--- выявить, какая часть итоговой производительности Kotlin-программы определяется IR-lowering проходами компилятора, а какая~--- работой JIT, и где их вклад различается. Практический результат работы~--- воспроизводимая методика и набор бенчмарков.
 
 Методика применяется к типовым идиоматическим конструкциям Kotlin (\texttt{data class}, \texttt{value class}, \texttt{sealed class}, \texttt{suspend fun}), каждая из которых затрагивает характерную группу IR-проходов. Исследуются два слоя: статический~--- IR- и байткод-дампы, и динамический~--- JMH-замеры на OpenJDK 21 и GraalVM 24.
 
@@ -83,7 +83,7 @@
 
 Методологической основой для динамических замеров служат работы~\cite{Shipilev2013, OpenJDKJMH2024} и~\cite{Balosin2023}. Стандартная методология JMH (forks, warmup, итерации), Mann-Whitney U-критерий для несвязанных выборок и Cohen's d для размера эффекта обеспечивают воспроизводимость и статистическую обоснованность.
 
-\emph{Таким образом, работы, количественно оценивающей вклад IR-lowering Kotlin-компилятора 2.x в производительность JVM-байткода в сравнении с JIT-оптимизациями, не найдено, что подтверждает актуальность задачи.}
+По результатам обзора работ, количественно оценивающих вклад IR-lowering Kotlin 2.x в runtime-производительность JVM-байткода раздельно от JIT-оптимизаций, не обнаружено.
 
 \section{Описание предлагаемого решения}
 
@@ -95,7 +95,7 @@
     \item \texttt{suspend fun fetch()}~--- преобразование в state machine через \texttt{AddContinuationLowering} с возможной хвостовой оптимизацией.
 \end{itemize}
 
-Каждая конструкция снабжается парным \enquote{наивным} аналогом (обычный класс, класс-обёртка, открытый класс с \texttt{else}-веткой, синхронная функция) для оценки \enquote{цены идиомы}.
+Каждой конструкции поставлен в соответствие парный \enquote{наивный} аналог (обычный класс, класс-обёртка, открытый класс с \texttt{else}-веткой, синхронная функция) для оценки \enquote{цены идиомы}.
 
 \textbf{Слой A} (статический): снятие IR-дампов через \texttt{kotlinc -Xphases-to-dump-before=... -Xdump-directory=...} и байткод-дампов через \texttt{javap -c -p -v}, с подсчётом числа IR-узлов, инструкций, \texttt{checkcast}, \texttt{invokevirtual}, \texttt{tableswitch} и synthetic-методов. \textbf{Слой B} (динамический): JMH-бенчмарки на OpenJDK 21 (C2) и GraalVM 24.0.2 (Graal JIT); метрика~--- throughput (\texttt{Mode.AverageTime}, \texttt{timeUnit = us}). Статистическое сравнение C2 и Graal~--- через CI 99.9\% JMH.
 
@@ -139,13 +139,13 @@ IR-дампы (8 файлов, \texttt{results/dumps/ir/}) и байткод-д�
     \item \texttt{suspend fun} в continuation-классе \texttt{MainKt\$main\$1} имеет \textbf{6 \texttt{checkcast}} и \textbf{1 \texttt{tableswitch}}~--- state machine с явным приведением типов и таблицей переходов. Это и есть наблюдаемый эффект \texttt{AddContinuationLowering} в байткоде.
 \end{enumerate}
 
-\paragraph{Ограничения статического слоя.} IR-дампы сняты преимущественно для фазы \texttt{BEFORE.ConstEvaluationLowering}, которая не связана с исследуемыми конструкциями. Снять дамп для специфичных фаз (\texttt{FileClassLowering}, \texttt{AddContinuationLowering}, boxing-elimination) для каждой конструкции не удалось из-за ограничений утилиты \texttt{kotlinc -Xphases-to-dump-before} в Kotlin 2.3.10. Поэтому в данной работе IR-дампы носят иллюстративный, а не аналитический характер.
+\paragraph{Ограничения статического слоя.} IR-дампы сняты преимущественно для фазы \texttt{BEFORE.ConstEvaluationLowering}, которая не связана с исследуемыми конструкциями. Снять дамп для специфичных фаз (\texttt{FileClassLowering}, \texttt{AddContinuationLowering}, boxing-elimination) для каждой конструкции не удалось из-за ограничений утилиты \texttt{kotlinc -Xphases-to-dump-before} в Kotlin 2.3.10. Статический анализ ограничен подсчётом инструкций в байткоде (\texttt{javap -c -p -v}).
 
 \subsection{Динамический слой: JMH-бенчмарки}
 
 Прогоны на OpenJDK 21 (C2) и GraalVM 24.0.2 (Graal) с одинаковыми параметрами: 3 форка $\times$ 5 warmup $\times$ 5 measurement $\times$ 1 с. Размеры задач: N = 100, 1000, 10000, 100000. Полные результаты в \texttt{results/jmh-results.md}, исходные JSON-файлы в \texttt{results/jmh/c2.json} и \texttt{results/jmh/graal.json}.
 
-Сводная таблица (N = 100000, \textmu s/op, меньше = лучше):
+Сводная таблица: N = 100000, метрика — AverageTime, \textmu s/op. Меньшие значения соответствуют более высокому throughput.
 
 \begin{center}
 \scriptsize
@@ -177,7 +177,7 @@ IR-дампы (8 файлов, \texttt{results/dumps/ir/}) и байткод-д�
 
 \textbf{3. \texttt{suspend fun}.} \texttt{suspendFetch} в 1{,}0$\times$ медленнее \texttt{blockingFetch} на C2 (51{,}12 vs 50{,}78) и в 9{,}4$\times$ на GraalVM (67{,}89 vs 7{,}24). Run-to-run variance на \texttt{suspendFetch} велика: предыдущий прогон (commit 0e0d895) дал 120{,}53 на C2 и 67{,}18 на GraalVM, что отличается от текущего в 2{,}4$\times$ для C2. Это указывает на нестабильность JIT-прогрева для корутин при 3 форках.
 
-\textbf{4. \texttt{value class}.} На N=100000 \texttt{unboxedSum} и \texttt{plainSum} (без boxing) дают $111{,}67$ и $111{,}67$ \textmu s/op (C2) / $121{,}82$ и $121{,}09$ (GraalVM). \texttt{genericSum} через \texttt{List<Number>} (с boxing) даёт $135{,}26$ (C2) / $168{,}62$ (GraalVM)~--- на 21\% и 38\% медленнее, чем \texttt{unboxedSum} соответственно. Это показывает, что JIT \emph{не} полностью компенсирует boxing в generic-контексте: $\texttt{genericSum}/\texttt{unboxedSum} = 1{,}21$ на C2 и $1{,}38$ на GraalVM. Гипотеза о том, что \enquote{JIT компенсирует boxing}, \emph{не подтверждается}~--- в generic-контексте value class действительно боксится, и JIT это не убирает.
+\textbf{4. \texttt{value class}.} На N=100000 \texttt{unboxedSum} и \texttt{plainSum} (без boxing) дают $111{,}67$ и $111{,}67$ \textmu s/op (C2) / $121{,}82$ и $121{,}09$ (GraalVM). \texttt{genericSum} через \texttt{List<Number>} (с boxing) даёт $135{,}26$ (C2) / $168{,}62$ (GraalVM)~--- на 21\% и 38\% медленнее, чем \texttt{unboxedSum} соответственно. Гипотеза о компенсации boxing JIT-компилятором в generic-контексте не подтверждена: отношение $\texttt{genericSum}/\texttt{unboxedSum}$ составило $1{,}21$ на C2 и $1{,}38$ на GraalVM, что соответствует сохранению boxing-операций в байткоде.
 
 \textbf{Сравнение C2 и GraalVM.}
 
@@ -189,14 +189,14 @@ IR-дампы (8 файлов, \texttt{results/dumps/ir/}) и байткод-д�
     \item GraalVM радикально быстрее C2 на \texttt{blockingFetch} (в 7 раз), но \texttt{suspendFetch} C2 быстрее GraalVM (на 33\%).
 \end{itemize}
 
-Это противоречит предположению~\cite{Balosin2023} о систематическом преимуществе Graal's partial escape analysis. На наших микротестах GraalVM не показывает стабильного преимущества.
+Это противоречит предположению~\cite{Balosin2023} о систематическом преимуществе Graal's partial escape analysis. На исследуемых микротестах стабильного преимущества GraalVM относительно C2 не зафиксировано.
 
-\textbf{Общий вывод по разделению вклада AOT и JIT.} В рамках нашей методологии разделить вклад AOT- и JIT-оптимизаций напрямую невозможно: для этого потребовалось бы AOT-скомпилированный запуск с отключённым JIT (\texttt{-Xint}) или сравнение с Kotlin/Native, что выходит за рамки текущей работы. Установлено, что:
+\textbf{Общий вывод по разделению вклада AOT и JIT.} В рамках проведённых измерений разделить вклад AOT- и JIT-оптимизаций напрямую невозможно: для этого потребовалось бы AOT-скомпилированный запуск с отключённым JIT (\texttt{-Xint}) или сравнение с Kotlin/Native, что выходит за рамки текущей работы. Установлено, что:
 \begin{itemize}
     \item итоговая производительность Kotlin-программы \emph{различается} на C2 и GraalVM, и знак различия зависит от N и конкретной конструкции;
     \item разница между idiomatic и naive вариантами \texttt{data class}, \texttt{sealed class}, \texttt{value class} (unboxed/nullable) не превышает шума JMH на обоих JIT;
-    \item \texttt{value class} в generic-контексте (\texttt{List<Number>}) даёт \textbf{21--38\%} штраф к throughput, который JIT \emph{не компенсирует};
-    \item наблюдаемая разница между C2 и GraalVM обусловлена JIT, а не IR-lowering.
+    \item \texttt{value class} в generic-контексте (\texttt{List<Number>}) приводит к снижению throughput на 21--38\% относительно unboxed-варианта, что не компенсируется JIT-оптимизациями;
+    \item интерпретация наблюдаемой разницы C2--GraalVM как оценки вклада JIT предположительна и не подтверждена разделением вкладов: для проверки требуется прогон с отключённым JIT, что выходит за рамки текущей работы.
 \end{itemize}
 
 \textbf{Методологическая оговорка.} Первые JMH-прогоны с меткой ``Graal'' фактически выполнялись на OpenJDK 21.0.6, потому что настройка \texttt{jvmToolchain(21)} в \texttt{build.gradle.kts} переопределяла переменную \texttt{JAVA\_HOME}. Финальный прогон GraalVM выполнен прямым запуском \texttt{java -jar build/libs/practice-0.1.0-jmh.jar} с \texttt{JAVA\_HOME}, указывающим на GraalVM; в JSON-выводе JMH \texttt{vmVersion} соответствует \texttt{24.0.2+11-jvmci-b01}. Кроме того, в текущем прогоне \texttt{genericSum} переписан через \texttt{List<Number>} для тестирования реального boxing (предыдущая версия использовала мономорфный вызов и не тестировала boxing).
@@ -213,15 +213,15 @@ IR-дампы (8 файлов, \texttt{results/dumps/ir/}) и байткод-д�
 
 \section{Заключение}
 
-В ходе выполнения работы получены следующие результаты:
+Результаты работы:
 \begin{itemize}
     \item проведён обзор теории оптимизаций компиляторов и работ по HotSpot C2 и Graal;
     \item выбраны и обоснованы четыре типовые Kotlin-конструкции (\texttt{data class}, \texttt{value class}, \texttt{sealed class}, \texttt{suspend fun}), каждая из которых затрагивает характерную группу IR-проходов;
     \item разработана и реализована воспроизводимая методика двухслойного измерения (IR/байткод-дампы + JMH-бенчмарки);
     \item проведены замеры на OpenJDK 21 (C2) и GraalVM 24.0.2 (Graal JIT, JVMCI 24.0.2+11-jvmci-b01) с size-scaling (N=100, 1000, 10000, 100000) и CI 99.9\%;
     \item установлено, что на N=100000 C2 \emph{быстрее} GraalVM на 7--25\% для \texttt{value class} (особенно \texttt{genericSum} через \texttt{List<Number>}: +25\%), и \emph{медленнее} на 33\% для \texttt{suspendFetch}; на \texttt{data class} и \texttt{sealed class} C2 и GraalVM эквивалентны;
-    \item показано, что boxing value class в generic-контексте (\texttt{List<Number>}) даёт 21--38\% штраф к throughput, который JIT \emph{не компенсирует}, вопреки ожиданиям из обзора литературы;
-    \item идиоматические конструкции Kotlin (\texttt{data class}, \texttt{sealed class}, \texttt{unboxed} value class) статистически неразличимы от наивных аналогов на обоих JIT, что согласуется с гипотезой о зрелости IR-lowering для не-generic контекстов.
+    \item показано, что boxing value class в generic-контексте (\texttt{List<Number>}) приводит к снижению throughput на 21--38\% относительно unboxed-варианта, что не компенсируется JIT-оптимизациями;
+    \item идиоматические конструкции Kotlin (\texttt{data class}, \texttt{sealed class}, \texttt{unboxed} value class) статистически неразличимы от наивных аналогов на обоих JIT в мономорфном контексте вызова.
 \end{itemize}
 
 Материалы, иллюстрирующие выполнение работы, размещены в репозитории: \url{https://github.com/imaxde/practice} (исходный код, скрипты воспроизведения \texttt{tools/}, IR- и байткод-дампы \texttt{results/dumps/}, JMH-результаты \texttt{results/jmh/}, сводная таблица \texttt{results/jmh-results.md}, окружение \texttt{BENCHMARK\_ENV.md}).
