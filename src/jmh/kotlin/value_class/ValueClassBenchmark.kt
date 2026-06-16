@@ -20,11 +20,13 @@ open class ValueClassBenchmark {
 
     private lateinit var meters: Array<Meters>
     private lateinit var nullableMeters: Array<Meters?>
+    private lateinit var numberList: List<Number>
 
     @Setup
     fun setup() {
         meters = Array(n) { Meters(it.toDouble()) }
         nullableMeters = Array(n) { Meters(it.toDouble()) }
+        numberList = meters.map { it.value as Number }
     }
 
     @Benchmark
@@ -43,7 +45,9 @@ open class ValueClassBenchmark {
 
     @Benchmark
     fun genericSum(bh: Blackhole) {
-        bh.consume(genericHelper(meters))
+        var s = 0.0
+        for (n in numberList) s += n.toDouble()
+        bh.consume(s)
     }
 
     @Benchmark
@@ -51,15 +55,5 @@ open class ValueClassBenchmark {
         var s = 0.0
         for (m in meters) s += m.squared()
         bh.consume(s)
-    }
-
-    fun <T> genericHelper(arr: Array<T>): Double {
-        var s = 0.0
-        for (e in arr) {
-            @Suppress("UNCHECKED_CAST")
-            val m = e as Meters
-            s += m.value
-        }
-        return s
     }
 }
