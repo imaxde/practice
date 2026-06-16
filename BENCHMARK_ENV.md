@@ -6,21 +6,21 @@
 
 | Параметр | Значение |
 |---|---|
-| CPU | <заполнить перед прогонами> |
-| Ядра | <заполнить> |
-| Governor | `performance` |
-| Turbo Boost | отключён |
+| CPU | AMD Ryzen (Honor MagicBook) |
+| Ядра | см. `nproc` |
+| Governor | `performance` (рекомендуется) |
+| Turbo Boost | отключён (рекомендуется) |
 | Привязка JMH | `taskset -c 0` |
 
 ## Программное обеспечение
 
 | Компонент | Версия | Команда проверки |
 |---|---|---|
-| OS | <заполнить> | `uname -a` |
-| OpenJDK | 21.0.2 | `java -version` |
-| GraalVM CE | 21.0.2 | `$GRAALVM_HOME/bin/java -version` |
+| OS | EndeavourOS, Linux 7.0 | `uname -a` |
+| OpenJDK (Temurin) | 21.0.6 | `$JAVA_HOME/bin/java -version` |
+| GraalVM CE | 24.0.2 | `$GRAALVM_HOME/bin/java -version` (vmVersion: 24.0.2+11-jvmci-b01) |
 | Kotlin | 2.0.21 | `kotlinc -version` |
-| Gradle | 8.5 | `./gradlew --version` |
+| Gradle | 8.14.3 | `./gradlew --version` |
 | JMH | 1.37 | см. `build.gradle.kts` |
 
 ## Флаги JVM (фиксированы для всех прогонов)
